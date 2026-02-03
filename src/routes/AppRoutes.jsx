@@ -6,6 +6,7 @@ import Dashboard from '../pages/Dashboard';
 import AutoResponse from '../pages/AutoResponse';
 import Customers from '../pages/Customers';
 import Subscriptions from '../pages/Subscriptions';
+import Books from '../pages/Books';
 
 const AppRoutes = () => (
   <Routes>
@@ -18,6 +19,7 @@ const AppRoutes = () => (
       <Route path="auto-response" element={<AutoResponse />} />
       <Route path="customers" element={<Customers />} />
       <Route path="subscriptions" element={<Subscriptions />} />
+      <Route path="books" element={<Books />}></Route>
     </Route>
   </Routes>
 );
