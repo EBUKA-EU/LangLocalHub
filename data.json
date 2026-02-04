@@ -2075,5 +2075,750 @@
                 "amount": 45.86
             }
         }
+    ],
+    "customers": [
+        {
+            "id": 1,
+            "firstName": "Emma",
+            "lastName": "Thompson",
+            "email": "emma.thompson@example.com",
+            "phone": "+1-555-0123",
+            "address": {
+                "street": "123 Maple Street",
+                "city": "Toronto",
+                "province": "Ontario",
+                "country": "Canada",
+                "postalCode": "M5H 2N2"
+            },
+            "memberSince": "2020-03-15",
+            "status": "active"
+        },
+        {
+            "id": 2,
+            "firstName": "James",
+            "lastName": "Wilson",
+            "email": "james.wilson@example.com",
+            "phone": "+1-555-0234",
+            "address": {
+                "street": "456 Oak Avenue",
+                "city": "Vancouver",
+                "province": "British Columbia",
+                "country": "Canada",
+                "postalCode": "V6B 1A1"
+            },
+            "memberSince": "2019-07-22",
+            "status": "active"
+        },
+        {
+            "id": 3,
+            "firstName": "Olivia",
+            "lastName": "Martinez",
+            "email": "olivia.martinez@example.com",
+            "phone": "+1-555-0345",
+            "address": {
+                "street": "789 Pine Road",
+                "city": "Montreal",
+                "province": "Quebec",
+                "country": "Canada",
+                "postalCode": "H3A 0G4"
+            },
+            "memberSince": "2021-01-10",
+            "status": "active"
+        },
+        {
+            "id": 4,
+            "firstName": "Lucas",
+            "lastName": "Anderson",
+            "email": "lucas.anderson@example.com",
+            "phone": "+1-555-0456",
+            "address": {
+                "street": "321 Elm Street",
+                "city": "Calgary",
+                "province": "Alberta",
+                "country": "Canada",
+                "postalCode": "T2P 2M5"
+            },
+            "memberSince": "2018-11-05",
+            "status": "inactive"
+        },
+        {
+            "id": 5,
+            "firstName": "Sophia",
+            "lastName": "Davis",
+            "email": "sophia.davis@example.com",
+            "phone": "+1-555-0567",
+            "address": {
+                "street": "654 Broadway",
+                "city": "Ottawa",
+                "province": "Ontario",
+                "country": "Canada",
+                "postalCode": "K1A 0A9"
+            },
+            "memberSince": "2022-05-18",
+            "status": "active"
+        },
+        {
+            "id": 6,
+            "firstName": "Benjamin",
+            "lastName": "Garcia",
+            "email": "benjamin.garcia@example.com",
+            "phone": "+1-555-0678",
+            "address": {
+                "street": "987 Cedar Lane",
+                "city": "Halifax",
+                "province": "Nova Scotia",
+                "country": "Canada",
+                "postalCode": "B3H 4R2"
+            },
+            "memberSince": "2020-09-30",
+            "status": "active"
+        },
+        {
+            "id": 7,
+            "firstName": "Ava",
+            "lastName": "Rodriguez",
+            "email": "ava.rodriguez@example.com",
+            "phone": "+1-555-0789",
+            "address": {
+                "street": "147 Birch Avenue",
+                "city": "Winnipeg",
+                "province": "Manitoba",
+                "country": "Canada",
+                "postalCode": "R3C 0V8"
+            },
+            "memberSince": "2021-12-03",
+            "status": "active"
+        },
+        {
+            "id": 8,
+            "firstName": "Ethan",
+            "lastName": "Brown",
+            "email": "ethan.brown@example.com",
+            "phone": "+1-555-0890",
+            "address": {
+                "street": "258 Willow Street",
+                "city": "Edmonton",
+                "province": "Alberta",
+                "country": "Canada",
+                "postalCode": "T5J 2R7"
+            },
+            "memberSince": "2019-04-14",
+            "status": "inactive"
+        },
+        {
+            "id": 9,
+            "firstName": "Isabella",
+            "lastName": "Lee",
+            "email": "isabella.lee@example.com",
+            "phone": "+1-555-0901",
+            "address": {
+                "street": "369 Spruce Drive",
+                "city": "Victoria",
+                "province": "British Columbia",
+                "country": "Canada",
+                "postalCode": "V8W 1P1"
+            },
+            "memberSince": "2023-02-25",
+            "status": "active"
+        },
+        {
+            "id": 10,
+            "firstName": "Mason",
+            "lastName": "White",
+            "email": "mason.white@example.com",
+            "phone": "+1-555-1012",
+            "address": {
+                "street": "741 Poplar Court",
+                "city": "Quebec City",
+                "province": "Quebec",
+                "country": "Canada",
+                "postalCode": "G1R 2L5"
+            },
+            "memberSince": "2020-06-08",
+            "status": "active"
+        }
+    ],
+    "subscriptions": [
+        {
+            "id": 1,
+            "customerId": 1,
+            "plan": "Premium",
+            "startDate": "2023-01-15",
+            "endDate": "2024-01-14",
+            "status": "active",
+            "price": {
+                "amount": 29.99,
+                "currency": "CAD"
+            },
+            "autoRenew": true,
+            "benefits": [
+                "Unlimited book downloads",
+                "Early access to new releases",
+                "Free shipping",
+                "Exclusive author events"
+            ]
+        },
+        {
+            "id": 2,
+            "customerId": 2,
+            "plan": "Basic",
+            "startDate": "2023-03-01",
+            "endDate": "2024-02-29",
+            "status": "active",
+            "price": {
+                "amount": 9.99,
+                "currency": "CAD"
+            },
+            "autoRenew": true,
+            "benefits": [
+                "5 book downloads per month",
+                "Standard shipping discount"
+            ]
+        },
+        {
+            "id": 3,
+            "customerId": 3,
+            "plan": "Premium",
+            "startDate": "2023-05-20",
+            "endDate": "2024-05-19",
+            "status": "active",
+            "price": {
+                "amount": 29.99,
+                "currency": "CAD"
+            },
+            "autoRenew": false,
+            "benefits": [
+                "Unlimited book downloads",
+                "Early access to new releases",
+                "Free shipping",
+                "Exclusive author events"
+            ]
+        },
+        {
+            "id": 4,
+            "customerId": 4,
+            "plan": "Standard",
+            "startDate": "2022-11-05",
+            "endDate": "2023-11-04",
+            "status": "expired",
+            "price": {
+                "amount": 19.99,
+                "currency": "CAD"
+            },
+            "autoRenew": false,
+            "benefits": [
+                "15 book downloads per month",
+                "Priority customer support",
+                "Free shipping on orders over $50"
+            ]
+        },
+        {
+            "id": 5,
+            "customerId": 5,
+            "plan": "Basic",
+            "startDate": "2023-07-01",
+            "endDate": "2024-06-30",
+            "status": "active",
+            "price": {
+                "amount": 9.99,
+                "currency": "CAD"
+            },
+            "autoRenew": true,
+            "benefits": [
+                "5 book downloads per month",
+                "Standard shipping discount"
+            ]
+        },
+        {
+            "id": 6,
+            "customerId": 6,
+            "plan": "Premium",
+            "startDate": "2023-02-14",
+            "endDate": "2024-02-13",
+            "status": "active",
+            "price": {
+                "amount": 29.99,
+                "currency": "CAD"
+            },
+            "autoRenew": true,
+            "benefits": [
+                "Unlimited book downloads",
+                "Early access to new releases",
+                "Free shipping",
+                "Exclusive author events"
+            ]
+        },
+        {
+            "id": 7,
+            "customerId": 7,
+            "plan": "Standard",
+            "startDate": "2023-04-10",
+            "endDate": "2024-04-09",
+            "status": "active",
+            "price": {
+                "amount": 19.99,
+                "currency": "CAD"
+            },
+            "autoRenew": true,
+            "benefits": [
+                "15 book downloads per month",
+                "Priority customer support",
+                "Free shipping on orders over $50"
+            ]
+        },
+        {
+            "id": 8,
+            "customerId": 8,
+            "plan": "Basic",
+            "startDate": "2022-08-22",
+            "endDate": "2023-08-21",
+            "status": "cancelled",
+            "price": {
+                "amount": 9.99,
+                "currency": "CAD"
+            },
+            "autoRenew": false,
+            "benefits": [
+                "5 book downloads per month",
+                "Standard shipping discount"
+            ]
+        },
+        {
+            "id": 9,
+            "customerId": 9,
+            "plan": "Premium",
+            "startDate": "2023-09-01",
+            "endDate": "2024-08-31",
+            "status": "active",
+            "price": {
+                "amount": 29.99,
+                "currency": "CAD"
+            },
+            "autoRenew": true,
+            "benefits": [
+                "Unlimited book downloads",
+                "Early access to new releases",
+                "Free shipping",
+                "Exclusive author events"
+            ]
+        },
+        {
+            "id": 10,
+            "customerId": 10,
+            "plan": "Standard",
+            "startDate": "2023-06-15",
+            "endDate": "2024-06-14",
+            "status": "active",
+            "price": {
+                "amount": 19.99,
+                "currency": "CAD"
+            },
+            "autoRenew": false,
+            "benefits": [
+                "15 book downloads per month",
+                "Priority customer support",
+                "Free shipping on orders over $50"
+            ]
+        },
+        {
+            "id": 11,
+            "customerId": 1,
+            "plan": "Standard",
+            "startDate": "2022-01-15",
+            "endDate": "2023-01-14",
+            "status": "expired",
+            "price": {
+                "amount": 19.99,
+                "currency": "CAD"
+            },
+            "autoRenew": false,
+            "benefits": [
+                "15 book downloads per month",
+                "Priority customer support",
+                "Free shipping on orders over $50"
+            ]
+        },
+        {
+            "id": 12,
+            "customerId": 3,
+            "plan": "Basic",
+            "startDate": "2021-05-20",
+            "endDate": "2022-05-19",
+            "status": "expired",
+            "price": {
+                "amount": 9.99,
+                "currency": "CAD"
+            },
+            "autoRenew": false,
+            "benefits": [
+                "5 book downloads per month",
+                "Standard shipping discount"
+            ]
+        }
+    ],
+    "events": [
+        {
+            "id": 1,
+            "title": "Meet the Author: Patricia Cooper",
+            "type": "Author Signing",
+            "description": "Join us for an intimate evening with Patricia Cooper as she discusses her latest work and signs copies of her books.",
+            "author": "Patricia Cooper",
+            "date": "2026-02-15",
+            "time": "19:00",
+            "duration": 120,
+            "location": {
+                "venue": "Downtown Bookstore - Main Location",
+                "address": "123 King Street",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5H 1A1"
+            },
+            "capacity": 50,
+            "registered": 32,
+            "price": {
+                "amount": 0.0,
+                "currency": "CAD"
+            },
+            "status": "upcoming",
+            "requiresRegistration": true,
+            "tags": [
+                "author-signing",
+                "fiction",
+                "local-author"
+            ]
+        },
+        {
+            "id": 2,
+            "title": "Book Club: The Edge of Tomorrow Discussion",
+            "type": "Book Club",
+            "description": "Monthly book club meeting to discuss 'The Edge of Tomorrow'. New members welcome!",
+            "author": null,
+            "date": "2026-02-20",
+            "time": "18:30",
+            "duration": 90,
+            "location": {
+                "venue": "Community Room",
+                "address": "123 King Street",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5H 1A1"
+            },
+            "capacity": 20,
+            "registered": 15,
+            "price": {
+                "amount": 5.0,
+                "currency": "CAD"
+            },
+            "status": "upcoming",
+            "requiresRegistration": true,
+            "tags": [
+                "book-club",
+                "thriller",
+                "discussion"
+            ]
+        },
+        {
+            "id": 3,
+            "title": "Children's Story Hour: Winter Tales",
+            "type": "Story Time",
+            "description": "Magical winter stories for children ages 4-8. Hot chocolate and cookies provided!",
+            "author": null,
+            "date": "2026-02-08",
+            "time": "14:00",
+            "duration": 60,
+            "location": {
+                "venue": "Children's Section",
+                "address": "123 King Street",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5H 1A1"
+            },
+            "capacity": 30,
+            "registered": 28,
+            "price": {
+                "amount": 0.0,
+                "currency": "CAD"
+            },
+            "status": "upcoming",
+            "requiresRegistration": true,
+            "tags": [
+                "children",
+                "story-time",
+                "family-friendly"
+            ]
+        },
+        {
+            "id": 4,
+            "title": "Writing Workshop: Crafting Your First Novel",
+            "type": "Workshop",
+            "description": "Award-winning author Thomas King leads an intensive workshop on novel writing techniques, character development, and plot structure.",
+            "author": "Thomas King",
+            "date": "2026-03-05",
+            "time": "10:00",
+            "duration": 240,
+            "location": {
+                "venue": "Conference Room B",
+                "address": "456 Queen Street West",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5V 2A4"
+            },
+            "capacity": 25,
+            "registered": 18,
+            "price": {
+                "amount": 75.0,
+                "currency": "CAD"
+            },
+            "status": "upcoming",
+            "requiresRegistration": true,
+            "tags": [
+                "workshop",
+                "writing",
+                "education"
+            ]
+        },
+        {
+            "id": 5,
+            "title": "Science Fiction Book Launch: Beyond the Stars",
+            "type": "Book Launch",
+            "description": "Celebrate the launch of Emily Davis's thrilling new science fiction novel with readings, Q&A, and refreshments.",
+            "author": "Emily Davis",
+            "date": "2026-01-28",
+            "time": "19:30",
+            "duration": 150,
+            "location": {
+                "venue": "Gallery Space",
+                "address": "789 Bloor Street",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M4W 1A8"
+            },
+            "capacity": 75,
+            "registered": 68,
+            "price": {
+                "amount": 0.0,
+                "currency": "CAD"
+            },
+            "status": "completed",
+            "requiresRegistration": true,
+            "tags": [
+                "book-launch",
+                "science-fiction",
+                "new-release"
+            ]
+        },
+        {
+            "id": 6,
+            "title": "Poetry Reading: Voices of the City",
+            "type": "Reading",
+            "description": "An evening of contemporary poetry featuring local poets. Open mic session to follow.",
+            "author": null,
+            "date": "2026-02-12",
+            "time": "20:00",
+            "duration": 120,
+            "location": {
+                "venue": "Caf\u00e9 Corner",
+                "address": "123 King Street",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5H 1A1"
+            },
+            "capacity": 40,
+            "registered": 22,
+            "price": {
+                "amount": 10.0,
+                "currency": "CAD"
+            },
+            "status": "upcoming",
+            "requiresRegistration": false,
+            "tags": [
+                "poetry",
+                "reading",
+                "open-mic"
+            ]
+        },
+        {
+            "id": 7,
+            "title": "Mystery Book Club: January Meeting",
+            "type": "Book Club",
+            "description": "Discussing this month's selection from the mystery genre. Coffee and snacks provided.",
+            "author": null,
+            "date": "2026-01-25",
+            "time": "18:00",
+            "duration": 90,
+            "location": {
+                "venue": "Community Room",
+                "address": "123 King Street",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5H 1A1"
+            },
+            "capacity": 20,
+            "registered": 20,
+            "price": {
+                "amount": 5.0,
+                "currency": "CAD"
+            },
+            "status": "completed",
+            "requiresRegistration": true,
+            "tags": [
+                "book-club",
+                "mystery",
+                "discussion"
+            ]
+        },
+        {
+            "id": 8,
+            "title": "Historical Fiction Panel Discussion",
+            "type": "Panel",
+            "description": "Three acclaimed historical fiction authors discuss research methods, historical accuracy, and bringing the past to life.",
+            "author": null,
+            "date": "2026-03-15",
+            "time": "15:00",
+            "duration": 120,
+            "location": {
+                "venue": "Main Auditorium",
+                "address": "234 University Avenue",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5G 1R8"
+            },
+            "capacity": 100,
+            "registered": 45,
+            "price": {
+                "amount": 15.0,
+                "currency": "CAD"
+            },
+            "status": "upcoming",
+            "requiresRegistration": true,
+            "tags": [
+                "panel",
+                "historical-fiction",
+                "authors"
+            ]
+        },
+        {
+            "id": 9,
+            "title": "Teen Book Club: YA Fantasy Adventure",
+            "type": "Book Club",
+            "description": "Book club for teens ages 13-17. This month we're exploring young adult fantasy novels.",
+            "author": null,
+            "date": "2026-02-22",
+            "time": "16:30",
+            "duration": 75,
+            "location": {
+                "venue": "Teen Lounge",
+                "address": "123 King Street",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5H 1A1"
+            },
+            "capacity": 15,
+            "registered": 12,
+            "price": {
+                "amount": 0.0,
+                "currency": "CAD"
+            },
+            "status": "upcoming",
+            "requiresRegistration": true,
+            "tags": [
+                "book-club",
+                "teen",
+                "young-adult",
+                "fantasy"
+            ]
+        },
+        {
+            "id": 10,
+            "title": "Author Q&A: Rachel Scott on Thrillers",
+            "type": "Author Talk",
+            "description": "Join bestselling thriller author Rachel Scott for an engaging Q&A session about her writing process and career.",
+            "author": "Rachel Scott",
+            "date": "2026-03-20",
+            "time": "19:00",
+            "duration": 90,
+            "location": {
+                "venue": "Downtown Bookstore - Main Location",
+                "address": "123 King Street",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5H 1A1"
+            },
+            "capacity": 60,
+            "registered": 38,
+            "price": {
+                "amount": 0.0,
+                "currency": "CAD"
+            },
+            "status": "upcoming",
+            "requiresRegistration": true,
+            "tags": [
+                "author-talk",
+                "thriller",
+                "q-and-a"
+            ]
+        },
+        {
+            "id": 11,
+            "title": "Self-Publishing Seminar",
+            "type": "Seminar",
+            "description": "Learn about self-publishing options, marketing strategies, and distribution channels for independent authors.",
+            "author": null,
+            "date": "2026-03-10",
+            "time": "13:00",
+            "duration": 180,
+            "location": {
+                "venue": "Conference Room A",
+                "address": "456 Queen Street West",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5V 2A4"
+            },
+            "capacity": 30,
+            "registered": 24,
+            "price": {
+                "amount": 50.0,
+                "currency": "CAD"
+            },
+            "status": "upcoming",
+            "requiresRegistration": true,
+            "tags": [
+                "seminar",
+                "publishing",
+                "education",
+                "business"
+            ]
+        },
+        {
+            "id": 12,
+            "title": "Summer Reading Kickoff 2026",
+            "type": "Special Event",
+            "description": "Launch our summer reading program with activities, prizes, and book recommendations for all ages.",
+            "author": null,
+            "date": "2026-06-01",
+            "time": "11:00",
+            "duration": 180,
+            "location": {
+                "venue": "Outdoor Patio",
+                "address": "123 King Street",
+                "city": "Toronto",
+                "province": "Ontario",
+                "postalCode": "M5H 1A1"
+            },
+            "capacity": 150,
+            "registered": 0,
+            "price": {
+                "amount": 0.0,
+                "currency": "CAD"
+            },
+            "status": "upcoming",
+            "requiresRegistration": false,
+            "tags": [
+                "special-event",
+                "summer-reading",
+                "family-friendly",
+                "all-ages"
+            ]
+        }
     ]
 }
