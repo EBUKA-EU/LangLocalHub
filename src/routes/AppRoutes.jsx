@@ -8,6 +8,10 @@ import Customers from '../pages/Customers';
 import Subscriptions from '../pages/Subscriptions';
 import Books from '../pages/Books';
 
+//customer page components
+import CustomerTable from '../components/customers/CustomerTable';
+import AddCustomerForm from '../components/customers/AddCustomerForm';
+
 const AppRoutes = () => (
   <Routes>
     <Route path="/" element={<Navigate to="/admin/home" replace />} />
@@ -17,9 +21,12 @@ const AppRoutes = () => (
       <Route path="user-roles" element={<UserRoles />} />
       <Route path="user-management" element={<UserManagement />} />
       <Route path="auto-response" element={<AutoResponse />} />
-      <Route path="customers" element={<Customers />} />
+      <Route path="customers" element={<Customers />}>
+        <Route index element={<CustomerTable />} />
+        <Route path="add" element={<AddCustomerForm />} />
+      </Route>
       <Route path="subscriptions" element={<Subscriptions />} />
-      <Route path="books" element={<Books />}></Route>
+      <Route path="books" element={<Books />} />
     </Route>
   </Routes>
 );
