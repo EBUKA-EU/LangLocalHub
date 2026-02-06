@@ -64,7 +64,8 @@ function CustomerTable(){
                                         <button style={{ marginRight: 6, padding: '4px 10px', background: '#d32f2f', color: '#fff', border: 'none', borderRadius: 4, fontWeight: 'bold', fontSize: 13, cursor: 'pointer' }} title="Delete" disabled>
                                             <FontAwesomeIcon icon={faTrash} />
                                         </button>
-                                        <button style={{ padding: '4px 10px', background: '#888', color: '#fff', border: 'none', borderRadius: 4, fontWeight: 'bold', fontSize: 13, cursor: 'pointer' }} title="Details">
+                                        <button style={{ padding: '4px 10px', background: '#888', color: '#fff', border: 'none', borderRadius: 4, fontWeight: 'bold', fontSize: 13, cursor: 'pointer' }} title="Details"
+                                            onClick={() => navigate(`/admin/customers/${customer.id}`)}>
                                             <FontAwesomeIcon icon={faCircleInfo} />
                                         </button>
                                     </td>

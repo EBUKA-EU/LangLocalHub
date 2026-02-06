@@ -7,6 +7,8 @@ import AutoResponse from '../pages/AutoResponse';
 import Customers from '../pages/Customers';
 import Subscriptions from '../pages/Subscriptions';
 import Books from '../pages/Books';
+import CustomerDetails from '../components/customers/CustomerDetails';
+
 
 //customer page components
 import CustomerTable from '../components/customers/CustomerTable';
@@ -24,6 +26,7 @@ const AppRoutes = () => (
       <Route path="customers" element={<Customers />}>
         <Route index element={<CustomerTable />} />
         <Route path="add" element={<AddCustomerForm />} />
+        <Route path=':customerId' element={<CustomerDetails />} />
       </Route>
       <Route path="subscriptions" element={<Subscriptions />} />
       <Route path="books" element={<Books />} />
