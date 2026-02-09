@@ -8,6 +8,8 @@ import Customers from '../pages/Customers';
 import Subscriptions from '../pages/Subscriptions';
 import Books from '../pages/Books';
 import CustomerDetails from '../components/customers/CustomerDetails';
+import Register from '../pages/Register';
+import Login from '../pages/Login';
 
 
 //customer page components
@@ -17,6 +19,12 @@ import AddCustomerForm from '../components/customers/AddCustomerForm';
 const AppRoutes = () => (
   <Routes>
     <Route path="/" element={<Navigate to="/admin/home" replace />} />
+    <Route path='/login' element={<App />}>
+      <Route index element={<Login />} />
+    </Route>
+    <Route path='/register' element={<App />}>
+      <Route index element={<Register />} />
+    </Route>
     <Route path="/admin" element={<Navigate to="/admin/home" replace />} />
     <Route path="/admin" element={<App />} >
       <Route path="home" element={<Dashboard />} />
