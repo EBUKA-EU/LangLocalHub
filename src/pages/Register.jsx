@@ -1,13 +1,43 @@
 import { useForm } from "react-hook-form";
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
+
 
 
 const Register = () => {
+  const [jwt, setJwt] = useState(null);
+
   const { register, handleSubmit, watch, formState: { errors } } = useForm();
 
   const onSubmit = (data) => {
     // Add registration logic here
-    alert(`Registered as ${data.firstName} ${data.lastName} (${data.email})`);
+    const { confirmPassword, ...dataToSubmit } = data; // Exclude confirmPassword from submission
+    console.log('Registration data:', dataToSubmit);
+    registerMutation.mutate(dataToSubmit);
   };
+
+  const registerMutation = useMutation({
+    mutationFn: async (data) => {
+      const response = await fetch("http://localhost:3000/register", {
+        method: "POST",
+        headers: {'Content-type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      // Unsuccessful response handling
+      if(!response.ok) throw new Error(response.statusText);
+
+      // Successful response handling
+      return response.json();
+    },
+    onSuccess: (data) => {
+        setJwt(data.accessToken);
+        console.log(data.accessToken);
+    },
+    onError: (err) => {
+      console.error(err);
+    }
+  });
+
 
   const password = watch('password', '');
 
