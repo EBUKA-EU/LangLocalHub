@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBell, faUser, faCaretDown } from "@fortawesome/free-solid-svg-icons";
+import { useAuthContext } from "../../context/AuthContext";
+import { Link } from "react-router-dom";
+
 
 const Navbar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isNotificationDropdownOpen, setIsNotificationDropdownOpen] =
     useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const { isAuthenticated } = useAuthContext();
 
   const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
   const toggleNotificationDropdown = () =>
@@ -21,14 +25,17 @@ const Navbar = () => {
           Dashboard
         </div>
 
-        {!isAuthenticated ? (
+        {!isAuthenticated && (
           /* Login Button */
-          <div className="flex items-center">
-            <button className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300">
+          <div className="flex items-center space-x-4">
+            <Link to={"/login"} className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300">
               Login
-            </button>
+            </Link>
+            <Link to={"/register"} className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300">
+              Register
+            </Link>
           </div>
-        ) : (
+        )} {isAuthenticated && (
           <div className="flex items-center space-x-6">
             <input
               type="text"

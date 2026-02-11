@@ -1,13 +1,13 @@
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
-import { useState } from "react";
-
+import { useAuthContext } from "../context/AuthContext";
 
 
 const Register = () => {
-  const [jwt, setJwt] = useState(null);
 
   const { register, handleSubmit, watch, formState: { errors } } = useForm();
+
+  const { setToken } = useAuthContext();
 
   const onSubmit = (data) => {
     // Add registration logic here
@@ -30,8 +30,9 @@ const Register = () => {
       return response.json();
     },
     onSuccess: (data) => {
-        setJwt(data.accessToken);
-        console.log(data.accessToken);
+      // Store jwt in context
+      setToken(data.accessToken)
+      console.log(data.accessToken);
     },
     onError: (err) => {
       console.error(err);

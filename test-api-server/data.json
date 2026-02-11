@@ -2894,6 +2894,20 @@
       "firstName": "Ebuka",
       "lastName": "Ugwu",
       "id": 5
+    },
+    {
+      "email": "ugwucu@outlook.com",
+      "password": "$2a$10$NpNPi55fgU9V1jo8NmZBKuexALyu.KRazGmUNhJclfOES1xnpigMq",
+      "firstName": "hello",
+      "lastName": "Ugwu",
+      "id": 6
+    },
+    {
+      "email": "ugwucue@outlook.com",
+      "password": "$2a$10$DvlVLYG/wrjr1ccD7DHtweg/VaGr2DSv0E4VoSBIaXyzSYg/ICX2G",
+      "firstName": "Ebuka",
+      "lastName": "Ugwu",
+      "id": 7
     }
   ]
 }
