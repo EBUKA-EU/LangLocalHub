@@ -9,10 +9,12 @@ const Login = () => {
 
   const { setToken } = useAuthContext();
 
+  const navigate = useNavigate();
+
   const onSubmit = (data) => {
     // Add authentication logic here
     loginMutation.mutate(data);
-    useNavigate('/dashboard');
+    navigate('/admin/home');
   };
 
   const loginMutation = useMutation({

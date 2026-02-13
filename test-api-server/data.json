@@ -2908,6 +2908,13 @@
       "firstName": "Ebuka",
       "lastName": "Ugwu",
       "id": 7
+    },
+    {
+      "email": "eu@uee.com",
+      "password": "$2a$10$5ktJcJOXTeDOt5G3zjyZfuEBBsDdEs8ST/4czn4Pnkn.Za6AflnIK",
+      "firstName": "emma",
+      "lastName": "u",
+      "id": 8
     }
   ]
 }

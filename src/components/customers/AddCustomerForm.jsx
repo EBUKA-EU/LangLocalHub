@@ -2,19 +2,24 @@ import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+const { useAuthContext } = require('../context/AuthContext');
 
 const AddCustomerForm = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-
   const { register, handleSubmit, formState: { errors } } = useForm();
+  const { token } = useAuthContext();
+
 
   const mutation = useMutation({
     mutationFn: async (data) => {
       // Placeholder for mutation function to add a customer
       const response = fetch('http://localhost:3000/customers', {
         method: 'POST',
-        headers: {'Content-Type': 'application/json'},
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
         body: JSON.stringify(data)
       });
 
@@ -29,14 +34,6 @@ const AddCustomerForm = () => {
       console.log('Error adding customer:', error);
     }
   });
-
-  // const [firstName, setFirstName] = useState('');
-  // const [lastName, setLastName] = useState('');
-  // const [status, setStatus] = useState('active');
-
-  // function handleSubmit(event){
-  //   event.preventDefault();
-  // }
 
   function processData(data){
     console.log('Form Data Submitted: ', data);
