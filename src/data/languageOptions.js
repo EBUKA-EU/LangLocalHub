@@ -1,0 +1,1 @@
+export const languageOptions = ["English", "French", "Mandarin", "Spanish"];
