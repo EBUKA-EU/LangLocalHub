@@ -1,0 +1,21 @@
+function Footer() {
+    return (
+      <footer className="border-t border-white/10 py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-sm text-white/60">
+            © {new Date().getFullYear()} LangLocalHub. All rights reserved.
+          </div>
+          <div className="flex gap-4 text-sm">
+            <a className="text-white/60 hover:text-white transition" href="/privacy">
+              Privacy
+            </a>
+            <a className="text-white/60 hover:text-white transition" href="/terms">
+              Terms
+            </a>
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
+  export default Footer;
