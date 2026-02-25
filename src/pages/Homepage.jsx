@@ -1,6 +1,5 @@
 import Hero from "../components/home/Hero";
 import MainContent from "../components/home/MainContent";
-import Footer from "../components/home/Footer";
 
 export default function Homepage() {
   return (
@@ -8,7 +7,6 @@ export default function Homepage() {
       <div className="pt-16">
         <Hero />
         <MainContent />
-        <Footer />
       </div>
     </main>
   );

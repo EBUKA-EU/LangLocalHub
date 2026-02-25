@@ -1,7 +1,8 @@
-export default function PortalItem({ href, title, desc, icon }) {
+import { Link } from "react-router-dom";
+export default function PortalItem({ to, title, desc, icon }) {
     return (
-      <a
-        href={href}
+      <Link
+        to={to}
         role="menuitem"
         className="group flex gap-3 rounded-xl px-3 py-3 hover:bg-white/5 transition"
       >
@@ -14,6 +15,6 @@ export default function PortalItem({ href, title, desc, icon }) {
             {desc}
           </div>
         </div>
-      </a>
+      </Link>
     );
   }

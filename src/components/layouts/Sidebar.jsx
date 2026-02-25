@@ -22,6 +22,8 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
     { href: '/admin/auto-response', label: 'Auto Response', icon: faReply },
     { href: '/admin/subscriptions', label: 'Subscriptions', icon: faBoxOpen },
     { href: '/admin/books', label: 'Books', icon: faBook },
+    { href: '/admin/interpreters', label: 'Interpreters', icon: faUsers },
+    { href: '/admin/clients', label: 'Clients', icon: faUsers },
   ];
 
   return (

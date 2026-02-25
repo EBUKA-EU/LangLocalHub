@@ -1,18 +1,18 @@
 export const portalLinks = [
     {
-      href: "/signin/interpreter",
+      href: "/loin",
       title: "Interpreter Portal",
       desc: "Manage availability, bids, and sessions.",
       icon: "🎧",
     },
     {
-      href: "/signin/client",
+      href: "/login",
       title: "Client Portal",
       desc: "Post jobs, hire specialists, track work.",
       icon: "🧾",
     },
     {
-      href: "/signin/admin",
+      href: "/login",
       title: "Admin Dashboard",
       desc: "Moderation, verification, and analytics.",
       icon: "🛡️",

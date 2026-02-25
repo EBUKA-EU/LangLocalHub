@@ -1,14 +1,11 @@
 // import AdminLayout from "./components/layouts/AdminLayout";
 
-import Header from "./components/header/Header";
-import Homepage from "./pages/Homepage";
+import AppRoutes from "./routes/AppRoutes";
 
 const App = () => {
   return (
     <>
-      {/* <AdminLayout /> */}
-      <Header />
-      <Homepage />
+      <AppRoutes />
     </>
   );
 };

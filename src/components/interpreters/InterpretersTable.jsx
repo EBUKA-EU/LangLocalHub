@@ -1,0 +1,183 @@
+import { useNavigate, useOutletContext } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
+
+function getUnique(list) {
+  return Array.from(new Set(list.filter(Boolean)));
+}
+
+function getNativeTargets(languages) {
+  if (!Array.isArray(languages)) return { natives: "-", targets: "-" };
+
+  const natives = getUnique(languages.map((l) => l?.native));
+  const targets = getUnique(languages.map((l) => l?.target));
+
+  return {
+    natives: natives.length ? natives.join(", ") : "-",
+    targets: targets.length ? targets.join(", ") : "-",
+  };
+}
+
+export default function InterpreterTable() {
+  const navigate = useNavigate();
+  const { interpreters, isLoading, error } = useOutletContext();
+
+  if (error) return <p>An error occurred - {error.message}</p>;
+  if (isLoading) return <p>Loading...</p>;
+
+  return (
+    <div
+      style={{
+        background: "#fff",
+        borderRadius: 8,
+        boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+        padding: "2rem",
+        margin: "2rem auto",
+        maxWidth: 1100,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "flex-end",
+          marginBottom: "1rem",
+        }}
+      >
+        <button
+          style={{
+            padding: "0.4rem 1.2rem",
+            background: "#1976d2",
+            color: "#fff",
+            border: "none",
+            borderRadius: 4,
+            fontWeight: "bold",
+            fontSize: 15,
+            cursor: "pointer",
+          }}
+          onClick={() => navigate("/admin/interpreters/add")}
+        >
+          + Add Interpreter
+        </button>
+      </div>
+
+      <table
+        style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0 }}
+      >
+        <thead>
+          <tr style={{ background: "#f5f7fa" }}>
+            <th
+              style={{
+                textAlign: "left",
+                padding: "12px 8px",
+                borderTopLeftRadius: 8,
+              }}
+            >
+              First Name
+            </th>
+            <th style={{ textAlign: "left", padding: "12px 8px" }}>
+              Last Name
+            </th>
+            <th style={{ textAlign: "left", padding: "12px 8px" }}>Email</th>
+            <th style={{ textAlign: "left", padding: "12px 8px" }}>Native</th>
+            <th style={{ textAlign: "left", padding: "12px 8px" }}>Target</th>
+            <th
+              style={{
+                textAlign: "center",
+                padding: "12px 8px",
+                borderTopRightRadius: 8,
+              }}
+            >
+              Actions
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {interpreters.map((i, idx) => {
+            const { natives, targets } = getNativeTargets(i.languages);
+
+            return (
+              <tr
+                key={i._id}
+                style={{ background: idx % 2 === 0 ? "#fafbfc" : "#fff" }}
+              >
+                <td
+                  style={{
+                    padding: "10px 8px",
+                    borderBottom: "1px solid #eee",
+                  }}
+                >
+                  {i.first_name}
+                </td>
+                <td
+                  style={{
+                    padding: "10px 8px",
+                    borderBottom: "1px solid #eee",
+                  }}
+                >
+                  {i.last_name}
+                </td>
+                <td
+                  style={{
+                    padding: "10px 8px",
+                    borderBottom: "1px solid #eee",
+                  }}
+                >
+                  {i.email}
+                </td>
+                <td
+                  style={{
+                    padding: "10px 8px",
+                    borderBottom: "1px solid #eee",
+                  }}
+                >
+                  {natives}
+                </td>
+                <td
+                  style={{
+                    padding: "10px 8px",
+                    borderBottom: "1px solid #eee",
+                  }}
+                >
+                  {targets}
+                </td>
+                <td
+                  style={{
+                    padding: "10px 8px",
+                    borderBottom: "1px solid #eee",
+                    textAlign: "center",
+                  }}
+                >
+                  <button
+                    style={{
+                      padding: "4px 10px",
+                      background: "#888",
+                      color: "#fff",
+                      border: "none",
+                      borderRadius: 4,
+                      fontWeight: "bold",
+                      fontSize: 13,
+                      cursor: "pointer",
+                    }}
+                    title="Details"
+                    onClick={() => navigate(`/admin/interpreters/${i._id}`)}
+                  >
+                    <FontAwesomeIcon icon={faCircleInfo} />
+                  </button>
+                </td>
+              </tr>
+            );
+          })}
+
+          {!interpreters.length && (
+            <tr>
+              <td colSpan={6} style={{ padding: "16px", color: "#666" }}>
+                No interpreters found.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
