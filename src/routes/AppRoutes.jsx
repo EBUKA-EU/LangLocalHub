@@ -23,6 +23,7 @@ import Interpreters from "../pages/Interpreters";
 import InterpreterTable from "../components/interpreters/InterpretersTable";
 import AddInterpreterForm from "../components/interpreters/AddInterpreterForm";
 import InterpreterDetails from "../components/interpreters/InterpreterDetails";
+import EditInterpreter from "../components/interpreters/EditInterpreter";
 
 import Clients from "../pages/Clients";
 import ClientTable from "../components/clients/ClientTable";
@@ -69,6 +70,7 @@ export default function AppRoutes() {
           <Route index element={<InterpreterTable />} />
           <Route path="add" element={<AddInterpreterForm />} />
           <Route path=":interpreterId" element={<InterpreterDetails />} />
+          <Route path="/admin/interpreters/:id/edit" element={<EditInterpreter />} />
         </Route>
 
         {/* Clients */}
