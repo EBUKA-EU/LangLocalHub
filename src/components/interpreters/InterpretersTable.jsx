@@ -1,6 +1,10 @@
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
+import {
+  faCircleInfo,
+  faPenToSquare,
+  faTrash,
+} from "@fortawesome/free-solid-svg-icons";
 
 function getUnique(list) {
   return Array.from(new Set(list.filter(Boolean)));
@@ -20,10 +24,17 @@ function getNativeTargets(languages) {
 
 export default function InterpreterTable() {
   const navigate = useNavigate();
-  const { interpreters, isLoading, error } = useOutletContext();
+  const { interpreters = [], isLoading, error } = useOutletContext();
 
   if (error) return <p>An error occurred - {error.message}</p>;
   if (isLoading) return <p>Loading...</p>;
+
+  const handleDelete = (id) => {
+    if (window.confirm("Are you sure you want to delete this interpreter?")) {
+      console.log("Delete interpreter:", id);
+      // 🔥 Replace this with your delete mutation
+    }
+  };
 
   return (
     <div
@@ -36,6 +47,7 @@ export default function InterpreterTable() {
         maxWidth: 1100,
       }}
     >
+      {/* Add Interpreter Button */}
       <div
         style={{
           display: "flex",
@@ -60,18 +72,17 @@ export default function InterpreterTable() {
         </button>
       </div>
 
+      {/* Table */}
       <table
-        style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0 }}
+        style={{
+          width: "100%",
+          borderCollapse: "separate",
+          borderSpacing: 0,
+        }}
       >
         <thead>
           <tr style={{ background: "#f5f7fa" }}>
-            <th
-              style={{
-                textAlign: "left",
-                padding: "12px 8px",
-                borderTopLeftRadius: 8,
-              }}
-            >
+            <th style={{ textAlign: "left", padding: "12px 8px" }}>
               First Name
             </th>
             <th style={{ textAlign: "left", padding: "12px 8px" }}>
@@ -80,13 +91,7 @@ export default function InterpreterTable() {
             <th style={{ textAlign: "left", padding: "12px 8px" }}>Email</th>
             <th style={{ textAlign: "left", padding: "12px 8px" }}>Native</th>
             <th style={{ textAlign: "left", padding: "12px 8px" }}>Target</th>
-            <th
-              style={{
-                textAlign: "center",
-                padding: "12px 8px",
-                borderTopRightRadius: 8,
-              }}
-            >
+            <th style={{ textAlign: "center", padding: "12px 8px" }}>
               Actions
             </th>
           </tr>
@@ -99,7 +104,9 @@ export default function InterpreterTable() {
             return (
               <tr
                 key={i._id}
-                style={{ background: idx % 2 === 0 ? "#fafbfc" : "#fff" }}
+                style={{
+                  background: idx % 2 === 0 ? "#fafbfc" : "#fff",
+                }}
               >
                 <td
                   style={{
@@ -107,16 +114,18 @@ export default function InterpreterTable() {
                     borderBottom: "1px solid #eee",
                   }}
                 >
-                  {i.first_name}
+                  {i.first_name || i.firstName}
                 </td>
+
                 <td
                   style={{
                     padding: "10px 8px",
                     borderBottom: "1px solid #eee",
                   }}
                 >
-                  {i.last_name}
+                  {i.last_name || i.lastName}
                 </td>
+
                 <td
                   style={{
                     padding: "10px 8px",
@@ -125,6 +134,7 @@ export default function InterpreterTable() {
                 >
                   {i.email}
                 </td>
+
                 <td
                   style={{
                     padding: "10px 8px",
@@ -133,6 +143,7 @@ export default function InterpreterTable() {
                 >
                   {natives}
                 </td>
+
                 <td
                   style={{
                     padding: "10px 8px",
@@ -141,6 +152,7 @@ export default function InterpreterTable() {
                 >
                   {targets}
                 </td>
+
                 <td
                   style={{
                     padding: "10px 8px",
@@ -148,22 +160,63 @@ export default function InterpreterTable() {
                     textAlign: "center",
                   }}
                 >
-                  <button
+                  <div
                     style={{
-                      padding: "4px 10px",
-                      background: "#888",
-                      color: "#fff",
-                      border: "none",
-                      borderRadius: 4,
-                      fontWeight: "bold",
-                      fontSize: 13,
-                      cursor: "pointer",
+                      display: "flex",
+                      justifyContent: "center",
+                      gap: "8px",
                     }}
-                    title="Details"
-                    onClick={() => navigate(`/admin/interpreters/${i._id}`)}
                   >
-                    <FontAwesomeIcon icon={faCircleInfo} />
-                  </button>
+                    {/* Details */}
+                    <button
+                      style={{
+                        padding: "4px 8px",
+                        background: "#6c757d",
+                        color: "#fff",
+                        border: "none",
+                        borderRadius: 4,
+                        cursor: "pointer",
+                      }}
+                      title="Details"
+                      onClick={() => navigate(`/admin/interpreters/${i._id}`)}
+                    >
+                      <FontAwesomeIcon icon={faCircleInfo} />
+                    </button>
+
+                    {/* Edit */}
+                    <button
+                      style={{
+                        padding: "4px 8px",
+                        background: "#1976d2",
+                        color: "#fff",
+                        border: "none",
+                        borderRadius: 4,
+                        cursor: "pointer",
+                      }}
+                      title="Edit"
+                      onClick={() =>
+                        navigate(`/admin/interpreters/${i._id}/edit`)
+                      }
+                    >
+                      <FontAwesomeIcon icon={faPenToSquare} />
+                    </button>
+
+                    {/* Delete */}
+                    <button
+                      style={{
+                        padding: "4px 8px",
+                        background: "#d32f2f",
+                        color: "#fff",
+                        border: "none",
+                        borderRadius: 4,
+                        cursor: "pointer",
+                      }}
+                      title="Delete"
+                      onClick={() => handleDelete(i._id)}
+                    >
+                      <FontAwesomeIcon icon={faTrash} />
+                    </button>
+                  </div>
                 </td>
               </tr>
             );

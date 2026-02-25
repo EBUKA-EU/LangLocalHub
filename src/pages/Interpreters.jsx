@@ -10,10 +10,20 @@ export default function Interpreters() {
     return response.json();
   };
 
-  const { data, isLoading, error } = useQuery({
+  const {
+    data: interpreters = [],
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["interpreterCache"],
     queryFn: fetchInterpreters,
   });
 
-  return <Outlet context={{ interpreters: data || [], isLoading, error }} />;
+  return (
+    <div>
+      <h1 className="text-2xl font-bold">Interpreters</h1>
+      <p>Welcome to the admin Interpreters.</p>
+      <Outlet context={{ interpreters, isLoading, error }} />
+    </div>
+  );
 }

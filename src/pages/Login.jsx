@@ -98,7 +98,7 @@ export default function Login() {
     formState: { errors },
   } = useForm();
 
-  const { setToken } = useAuthContext();
+  const { setToken, setUser } = useAuthContext();
   const navigate = useNavigate();
 
   const loginMutation = useMutation({
@@ -121,9 +121,11 @@ export default function Login() {
       return response.json();
     },
     onSuccess: (data) => {
-      const token = data.accessToken || data.token;
+      const token = data.token;
+      const user = data.user
       setToken(token);
-      localStorage.setItem("token", token);
+      setUser(user);
+      
       navigate("/admin/home", { replace: true });
     },
   });

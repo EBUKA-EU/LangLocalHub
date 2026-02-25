@@ -3,6 +3,7 @@ import Stat from "./Stats";
 import { heroStats } from "../../data/heroStats";
 import { languageOptions } from "../../data/languageOptions";
 import { serviceOptions } from "../../data/serviceOptions";
+import { Link } from "react-router-dom";
 
 export default function Hero() {
   return (
@@ -37,18 +38,18 @@ export default function Hero() {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="/jobs"
+              <Link
+                to="/jobs"
                 className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 hover:opacity-95 transition"
               >
                 Explore Jobs
-              </a>
-              <a
-                href="/signup"
+              </Link>
+              <Link
+                to="/signup"
                 className="inline-flex items-center justify-center rounded-2xl bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/15 hover:bg-white/15 transition"
               >
                 Join as a Specialist
-              </a>
+              </Link>
             </div>
 
             <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">

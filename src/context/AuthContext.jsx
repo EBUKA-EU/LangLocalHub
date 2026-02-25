@@ -5,8 +5,9 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({children}) => {
   const [token, setToken] = useState(null)
+  const [user, setUser] = useState('')
 
-  return <AuthContext.Provider value={{ token, setToken, isAuthenticated: !!token}}>
+  return <AuthContext.Provider value={{ token, setToken, user, setUser, isAuthenticated: !!token}}>
     {children}
   </AuthContext.Provider>
 }

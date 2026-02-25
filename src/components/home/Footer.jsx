@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Footer() {
     return (
       <footer className="border-t border-white/10 py-10">
@@ -6,12 +8,12 @@ function Footer() {
             © {new Date().getFullYear()} LangLocalHub. All rights reserved.
           </div>
           <div className="flex gap-4 text-sm">
-            <a className="text-white/60 hover:text-white transition" href="/privacy">
+            <Link className="text-white/60 hover:text-white transition" to="/privacy">
               Privacy
-            </a>
-            <a className="text-white/60 hover:text-white transition" href="/terms">
+            </Link>
+            <Link className="text-white/60 hover:text-white transition" to="/terms">
               Terms
-            </a>
+            </Link>
           </div>
         </div>
       </footer>

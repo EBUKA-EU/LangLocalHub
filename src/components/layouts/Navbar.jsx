@@ -10,7 +10,7 @@ const Navbar = () => {
   const [isNotificationDropdownOpen, setIsNotificationDropdownOpen] =
     useState(false);
 
-  const { isAuthenticated } = useAuthContext();
+  const { isAuthenticated, user } = useAuthContext();
 
   const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
   const toggleNotificationDropdown = () =>
@@ -70,7 +70,7 @@ const Navbar = () => {
                 onClick={toggleDropdown}
               >
                 <FontAwesomeIcon icon={faUser} />
-                <span className="hidden md:block font-medium">John Doe</span>
+                <span className="hidden md:block font-medium">{user?.name || 'User'}</span>
                 <FontAwesomeIcon icon={faCaretDown} />
               </button>
 
