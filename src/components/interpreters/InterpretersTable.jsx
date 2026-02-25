@@ -1,5 +1,8 @@
-import { useNavigate, useOutletContext } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAuthContext } from "../../context/AuthContext";
+import { apiFetch } from "../../api/apiClient";
 import {
   faCircleInfo,
   faPenToSquare,
@@ -24,17 +27,34 @@ function getNativeTargets(languages) {
 
 export default function InterpreterTable() {
   const navigate = useNavigate();
-  const { interpreters = [], isLoading, error } = useOutletContext();
+  const queryClient = useQueryClient();
+  const { token } = useAuthContext();
 
-  if (error) return <p>An error occurred - {error.message}</p>;
+  const {
+    data: interpreters = [],
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["interpreters"],
+    queryFn: () => apiFetch("/interpreters", { token }),
+    enabled: !!token, // if your backend requires auth
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (id) =>
+      apiFetch(`/interpreters/${id}`, { method: "DELETE", token }),
+
+    // ✅ remove immediately from UI
+    onSuccess: (_data, id) => {
+      queryClient.setQueryData(["interpreters"], (old = []) =>
+        Array.isArray(old) ? old.filter((x) => x._id !== id) : old,
+      );
+    },
+  });
+
+  if (!token) return <p>Please login again (token missing).</p>;
   if (isLoading) return <p>Loading...</p>;
-
-  const handleDelete = (id) => {
-    if (window.confirm("Are you sure you want to delete this interpreter?")) {
-      console.log("Delete interpreter:", id);
-      // 🔥 Replace this with your delete mutation
-    }
-  };
+  if (error) return <p>An error occurred - {error.message}</p>;
 
   return (
     <div
@@ -47,7 +67,6 @@ export default function InterpreterTable() {
         maxWidth: 1100,
       }}
     >
-      {/* Add Interpreter Button */}
       <div
         style={{
           display: "flex",
@@ -72,13 +91,14 @@ export default function InterpreterTable() {
         </button>
       </div>
 
-      {/* Table */}
+      {deleteMutation.isError && (
+        <div style={{ marginBottom: 12, color: "#b42318", fontWeight: 700 }}>
+          Delete failed: {deleteMutation.error.message}
+        </div>
+      )}
+
       <table
-        style={{
-          width: "100%",
-          borderCollapse: "separate",
-          borderSpacing: 0,
-        }}
+        style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0 }}
       >
         <thead>
           <tr style={{ background: "#f5f7fa" }}>
@@ -100,12 +120,15 @@ export default function InterpreterTable() {
         <tbody>
           {interpreters.map((i, idx) => {
             const { natives, targets } = getNativeTargets(i.languages);
+            const isDeleting =
+              deleteMutation.isPending && deleteMutation.variables === i._id;
 
             return (
               <tr
                 key={i._id}
                 style={{
                   background: idx % 2 === 0 ? "#fafbfc" : "#fff",
+                  opacity: isDeleting ? 0.6 : 1,
                 }}
               >
                 <td
@@ -116,7 +139,6 @@ export default function InterpreterTable() {
                 >
                   {i.first_name || i.firstName}
                 </td>
-
                 <td
                   style={{
                     padding: "10px 8px",
@@ -125,7 +147,6 @@ export default function InterpreterTable() {
                 >
                   {i.last_name || i.lastName}
                 </td>
-
                 <td
                   style={{
                     padding: "10px 8px",
@@ -134,7 +155,6 @@ export default function InterpreterTable() {
                 >
                   {i.email}
                 </td>
-
                 <td
                   style={{
                     padding: "10px 8px",
@@ -143,7 +163,6 @@ export default function InterpreterTable() {
                 >
                   {natives}
                 </td>
-
                 <td
                   style={{
                     padding: "10px 8px",
@@ -167,7 +186,6 @@ export default function InterpreterTable() {
                       gap: "8px",
                     }}
                   >
-                    {/* Details */}
                     <button
                       style={{
                         padding: "4px 8px",
@@ -183,7 +201,6 @@ export default function InterpreterTable() {
                       <FontAwesomeIcon icon={faCircleInfo} />
                     </button>
 
-                    {/* Edit */}
                     <button
                       style={{
                         padding: "4px 8px",
@@ -201,18 +218,26 @@ export default function InterpreterTable() {
                       <FontAwesomeIcon icon={faPenToSquare} />
                     </button>
 
-                    {/* Delete */}
                     <button
                       style={{
                         padding: "4px 8px",
-                        background: "#d32f2f",
+                        background: isDeleting ? "#999" : "#d32f2f",
                         color: "#fff",
                         border: "none",
                         borderRadius: 4,
-                        cursor: "pointer",
+                        cursor: isDeleting ? "not-allowed" : "pointer",
                       }}
                       title="Delete"
-                      onClick={() => handleDelete(i._id)}
+                      disabled={isDeleting}
+                      onClick={() => {
+                        if (
+                          window.confirm(
+                            "Are you sure you want to delete this interpreter?",
+                          )
+                        ) {
+                          deleteMutation.mutate(i._id);
+                        }
+                      }}
                     >
                       <FontAwesomeIcon icon={faTrash} />
                     </button>
