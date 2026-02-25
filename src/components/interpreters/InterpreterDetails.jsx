@@ -1,414 +1,337 @@
-// InterpreterDetails.jsx
-import { useParams } from "react-router-dom";
+// InterpreterDetails.jsx (Tailwind + improved UI + readable variable names)
+import { useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { useAuthContext } from "../../context/AuthContext";
+import { apiFetch } from "../../api/apiClient";
 
-const apiURL = "https://nestjs-backend-api-wotz.onrender.com";
+function formatDateTime(value) {
+  if (!value) return "-";
+  try {
+    const dateObject = new Date(value);
+    if (Number.isNaN(dateObject.getTime())) return String(value);
+    return dateObject.toLocaleString();
+  } catch {
+    return String(value);
+  }
+}
 
-const InterpreterDetails = () => {
+export default function InterpreterDetails() {
+  const navigate = useNavigate();
   const { interpreterId } = useParams();
-
-  const fetchInterpreterDetails = async () => {
-    const response = await fetch(`${apiURL}/interpreters/${interpreterId}`);
-    if (!response.ok) throw new Error("Failed to load interpreter details");
-    return response.json();
-  };
+  const { token } = useAuthContext();
 
   const {
-    data: interpreter,
+    data: interpreterRecord,
     isLoading,
     error,
   } = useQuery({
     queryKey: ["interpreterDetails", interpreterId],
-    queryFn: fetchInterpreterDetails,
-    enabled: !!interpreterId, // ✅ FIXED
+    queryFn: () => apiFetch(`/interpreters/${interpreterId}`, { token }),
+    enabled: !!interpreterId && !!token,
   });
+
+  if (!token) {
+    return (
+      <div className="mx-auto max-w-5xl p-4 sm:p-6">
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+          <p className="text-sm text-gray-700">Please login again (token missing).</p>
+        </div>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (
-      <div style={{ padding: "1.5rem" }}>Loading interpreter details...</div>
+      <div className="mx-auto max-w-5xl p-4 sm:p-6">
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+          <p className="text-sm text-gray-700">Loading interpreter details...</p>
+        </div>
+      </div>
     );
   }
 
   if (error) {
     return (
-      <div style={{ padding: "1.5rem" }}>
-        Error loading interpreter details: {error.message}
+      <div className="mx-auto max-w-5xl p-4 sm:p-6">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-700">
+          Error loading interpreter details: {error.message}
+        </div>
       </div>
     );
   }
 
-  if (!interpreter) {
-    return <div style={{ padding: "1.5rem" }}>No interpreter data found.</div>;
+  if (!interpreterRecord) {
+    return (
+      <div className="mx-auto max-w-5xl p-4 sm:p-6">
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+          <p className="text-sm text-gray-700">No interpreter data found.</p>
+        </div>
+      </div>
+    );
   }
 
-  // ✅ Safe fallbacks for key differences
-  const firstName = interpreter.first_name || interpreter.firstName || "-";
-  const lastName = interpreter.last_name || interpreter.lastName || "-";
-  const email = interpreter.email || "-";
+  // Safe fallbacks for naming differences
+  const firstName = interpreterRecord.first_name || interpreterRecord.firstName || "-";
+  const lastName = interpreterRecord.last_name || interpreterRecord.lastName || "-";
+  const email = interpreterRecord.email || "-";
+
   const interpreterCode =
-    interpreter.interpreter_id || interpreter.interpreterId || "-"; // ✅ RENAMED
+    interpreterRecord.interpreter_id || interpreterRecord.interpreterId || "-";
+
   const isActive =
-    typeof interpreter.is_active === "boolean"
-      ? interpreter.is_active
-      : interpreter.isActive;
-  const type = interpreter.type || "-";
-  const dateJoined = interpreter.date_joined || interpreter.dateJoined || "-";
+    typeof interpreterRecord.is_active === "boolean"
+      ? interpreterRecord.is_active
+      : Boolean(interpreterRecord.isActive);
+
+  const interpreterType = interpreterRecord.type || "-";
+  const dateJoinedRaw = interpreterRecord.date_joined || interpreterRecord.dateJoined || "-";
+  const dateJoined = dateJoinedRaw === "-" ? "-" : formatDateTime(dateJoinedRaw);
+
+  const numberOfCalls = Array.isArray(interpreterRecord.calls)
+    ? interpreterRecord.calls.length
+    : 0;
 
   return (
-    <div
-      style={{
-        background: "#fff",
-        borderRadius: 12,
-        boxShadow: "0 6px 18px rgba(0,0,0,0.08)",
-        padding: "2rem",
-        margin: "2rem auto",
-        maxWidth: 900,
-        border: "1px solid #f0f0f0",
-      }}
-    >
-      {/* Header */}
-      <div style={{ marginBottom: "1.5rem" }}>
-        <h2
-          style={{
-            fontSize: "1.8rem",
-            fontWeight: 800,
-            marginBottom: "0.35rem",
-          }}
-        >
-          Interpreter Details
-        </h2>
-        <p style={{ margin: 0, color: "#667085", fontSize: 14 }}>
-          Viewing full interpreter record
-        </p>
-      </div>
-
-      {/* Top summary */}
-      <div
-        style={{
-          display: "flex",
-          gap: "1rem",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "1rem",
-          borderRadius: 12,
-          background: "#f7f9fc",
-          border: "1px solid #eef2f7",
-          marginBottom: "1.5rem",
-        }}
-      >
-        <div>
-          <div style={{ fontSize: 18, fontWeight: 800, color: "#101828" }}>
-            {firstName} {lastName}
+    <div className="mx-auto max-w-5xl p-4 sm:p-6">
+      <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-gray-200">
+        {/* Header */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h2 className="text-2xl font-semibold text-gray-900">
+              Interpreter Details
+            </h2>
+            <p className="mt-1 text-sm text-gray-500">
+              Viewing full interpreter record
+            </p>
           </div>
-          <div style={{ color: "#475467", fontSize: 14 }}>{email}</div>
+
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              className="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+            >
+              Back
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate(`/admin/interpreters/${interpreterRecord._id}/edit`)}
+              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+            >
+              Edit
+            </button>
+          </div>
         </div>
 
-        <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-          <span
-            style={{
-              padding: "6px 10px",
-              borderRadius: 999,
-              fontSize: 12,
-              fontWeight: 700,
-              border: "1px solid #e6e8ec",
-              background: "#fff",
-            }}
-          >
-            ID: {interpreterCode}
-          </span>
+        {/* Top summary */}
+        <div className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="text-lg font-bold text-gray-900">
+                {firstName} {lastName}
+              </div>
+              <div className="text-sm text-gray-600">{email}</div>
+            </div>
 
-          <span
-            style={{
-              padding: "6px 10px",
-              borderRadius: 999,
-              fontSize: 12,
-              fontWeight: 700,
-              border: "1px solid #e6e8ec",
-              background: isActive ? "#ecfdf3" : "#fef3f2",
-              color: isActive ? "#027a48" : "#b42318",
-            }}
-          >
-            {isActive ? "Active" : "Inactive"}
-          </span>
+            <div className="flex flex-wrap gap-2">
+              <span className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700">
+                ID: {interpreterCode}
+              </span>
 
-          <span
-            style={{
-              padding: "6px 10px",
-              borderRadius: 999,
-              fontSize: 12,
-              fontWeight: 700,
-              border: "1px solid #e6e8ec",
-              background: "#fff",
-            }}
-          >
-            Type: {type}
-          </span>
+              <span
+                className={[
+                  "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold",
+                  isActive
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-red-200 bg-red-50 text-red-700",
+                ].join(" ")}
+              >
+                {isActive ? "Active" : "Inactive"}
+              </span>
+
+              <span className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700">
+                Type: {interpreterType}
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      {/* Body content */}
-      <div style={{ lineHeight: 1.8, color: "#101828" }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "12px",
-          }}
-        >
-          <Info label="Database _id" value={interpreter._id} />
-          <Info label="Interpreter ID" value={interpreterCode} />
-          <Info label="First Name" value={firstName} />
-          <Info label="Last Name" value={lastName} />
-          <Info label="Email" value={email} />
-          <Info label="Date Joined" value={dateJoined} />
+        {/* Grid info */}
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <InfoCard label="Database _id" value={interpreterRecord._id} />
+          <InfoCard label="Interpreter ID" value={interpreterCode} />
+          <InfoCard label="First Name" value={firstName} />
+          <InfoCard label="Last Name" value={lastName} />
+          <InfoCard label="Email" value={email} />
+          <InfoCard label="Date Joined" value={dateJoined} />
         </div>
 
         {/* Address */}
         <Section title="Address">
-          {interpreter.address ? (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "12px",
-              }}
-            >
-              <Info label="Country" value={interpreter.address.country} />
-              <Info label="City" value={interpreter.address.city} />
-              <Info label="Province" value={interpreter.address.province} />
-              <Info
+          {interpreterRecord.address ? (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <InfoCard label="Country" value={interpreterRecord.address.country} />
+              <InfoCard label="City" value={interpreterRecord.address.city} />
+              <InfoCard label="Province" value={interpreterRecord.address.province} />
+              <InfoCard
                 label="Postal Code"
-                value={interpreter.address.postal_code}
+                value={interpreterRecord.address.postal_code}
               />
             </div>
           ) : (
-            <Muted>No address for this interpreter</Muted>
+            <MutedText>No address for this interpreter</MutedText>
           )}
         </Section>
 
         {/* Languages */}
         <Section title="Languages">
-          {Array.isArray(interpreter.languages) &&
-          interpreter.languages.length ? (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "12px",
-              }}
-            >
-              {interpreter.languages.map((l, idx) => (
+          {Array.isArray(interpreterRecord.languages) &&
+          interpreterRecord.languages.length ? (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {interpreterRecord.languages.map((languagePair, languageIndex) => (
                 <div
-                  key={idx}
-                  style={{
-                    border: "1px solid #eef2f7",
-                    borderRadius: 10,
-                    padding: "10px 12px",
-                    background: "#fff",
-                  }}
+                  key={`${languagePair?.native}-${languagePair?.target}-${languageIndex}`}
+                  className="rounded-xl border border-gray-200 bg-white p-4"
                 >
-                  <div
-                    style={{ fontSize: 12, color: "#667085", fontWeight: 700 }}
-                  >
+                  <div className="text-xs font-semibold text-gray-500">
                     Native → Target
                   </div>
-                  <div style={{ fontWeight: 800 }}>
-                    {l?.native || "-"} → {l?.target || "-"}
+                  <div className="mt-1 text-sm font-bold text-gray-900">
+                    {languagePair?.native || "-"} → {languagePair?.target || "-"}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <Muted>No languages found.</Muted>
+            <MutedText>No languages found.</MutedText>
           )}
         </Section>
 
         {/* Badges */}
         <Section title="Badges">
-          {Array.isArray(interpreter.badges) && interpreter.badges.length ? (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "12px",
-              }}
-            >
-              {interpreter.badges.map((b, idx) => (
+          {Array.isArray(interpreterRecord.badges) && interpreterRecord.badges.length ? (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {interpreterRecord.badges.map((badgeItem, badgeIndex) => (
                 <div
-                  key={idx}
-                  style={{
-                    border: "1px solid #eef2f7",
-                    borderRadius: 10,
-                    padding: "10px 12px",
-                    background: "#fff",
-                  }}
+                  key={`${badgeItem?.badge_name}-${badgeIndex}`}
+                  className="rounded-xl border border-gray-200 bg-white p-4"
                 >
-                  <div style={{ fontWeight: 800 }}>{b?.badge_name || "-"}</div>
-                  <div style={{ fontSize: 13, color: "#475467" }}>
-                    Date attained: {b?.date_attained || "-"}
+                  <div className="text-sm font-bold text-gray-900">
+                    {badgeItem?.badge_name || "-"}
+                  </div>
+                  <div className="mt-1 text-sm text-gray-600">
+                    Date attained: {badgeItem?.date_attained ? formatDateTime(badgeItem.date_attained) : "-"}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <Muted>No badges found.</Muted>
+            <MutedText>No badges found.</MutedText>
           )}
         </Section>
 
         {/* Performance */}
         <Section title="Performance">
-          {interpreter.performance ? (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "12px",
-              }}
-            >
-              <Info
+          {interpreterRecord.performance ? (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <InfoCard
                 label="Professionalism"
-                value={interpreter.performance.professionalism}
+                value={interpreterRecord.performance.professionalism}
               />
-              <Info label="Accuracy" value={interpreter.performance.accuracy} />
+              <InfoCard label="Accuracy" value={interpreterRecord.performance.accuracy} />
             </div>
           ) : (
-            <Muted>No performance data found.</Muted>
+            <MutedText>No performance data found.</MutedText>
           )}
         </Section>
 
         {/* Calls */}
-        <Section
-          title={`Calls (${Array.isArray(interpreter.calls) ? interpreter.calls.length : 0})`}
-        >
-          {Array.isArray(interpreter.calls) && interpreter.calls.length ? (
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {interpreter.calls.map((c, idx) => (
+        <Section title={`Calls (${numberOfCalls})`}>
+          {Array.isArray(interpreterRecord.calls) && interpreterRecord.calls.length ? (
+            <div className="space-y-3">
+              {interpreterRecord.calls.map((callItem, callIndex) => (
                 <div
-                  key={idx}
-                  style={{
-                    border: "1px solid #eef2f7",
-                    borderRadius: 12,
-                    padding: "12px",
-                    background: "#fff",
-                  }}
+                  key={`${callItem?.call_id || "call"}-${callIndex}`}
+                  className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"
                 >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      gap: 12,
-                      flexWrap: "wrap",
-                    }}
-                  >
-                    <div style={{ fontWeight: 900 }}>
-                      {c?.call_id || "-"}{" "}
-                      <span style={{ fontWeight: 600, color: "#667085" }}>
-                        ({c?.service_type || "-"})
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="text-sm font-extrabold text-gray-900">
+                      {callItem?.call_id || "-"}{" "}
+                      <span className="font-semibold text-gray-500">
+                        ({callItem?.service_type || "-"})
                       </span>
                     </div>
-                    <div style={{ fontSize: 13, color: "#475467" }}>
-                      {c?.call_date || "-"} • {c?.start_time || "-"}
+
+                    <div className="text-sm text-gray-600">
+                      {callItem?.call_date ? formatDateTime(callItem.call_date) : "-"} •{" "}
+                      {callItem?.start_time || "-"}
                     </div>
                   </div>
 
-                  <div
-                    style={{
-                      marginTop: 6,
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr 1fr",
-                      gap: "10px",
-                    }}
-                  >
-                    <Mini label="Client ID" value={c?.client_id} />
-                    <Mini label="Minutes" value={c?.mins} />
-                    <Mini label="Pay" value={c?.pay} />
-                    <Mini label="Billable" value={c?.billable} />
-                    <Mini label="Dropped" value={c?.dropped} />
-                    <Mini label="Rating" value={c?.call_rating_by_client} />
+                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    <MiniCard label="Client ID" value={callItem?.client_id} />
+                    <MiniCard label="Minutes" value={callItem?.mins} />
+                    <MiniCard label="Pay" value={callItem?.pay} />
+                    <MiniCard label="Billable" value={callItem?.billable} />
+                    <MiniCard label="Dropped" value={callItem?.dropped} />
+                    <MiniCard label="Rating" value={callItem?.call_rating_by_client} />
                   </div>
 
-                  <div style={{ marginTop: 8, fontSize: 13, color: "#475467" }}>
-                    <strong>Status:</strong> {c?.status || "-"}
+                  <div className="mt-3 text-sm text-gray-700">
+                    <span className="font-semibold">Status:</span>{" "}
+                    {callItem?.status || "-"}
                   </div>
 
-                  {c?.client_feedback ? (
-                    <div
-                      style={{ marginTop: 6, fontSize: 13, color: "#475467" }}
-                    >
-                      <strong>Client feedback:</strong> {c.client_feedback}
+                  {callItem?.client_feedback ? (
+                    <div className="mt-2 text-sm text-gray-700">
+                      <span className="font-semibold">Client feedback:</span>{" "}
+                      {callItem.client_feedback}
                     </div>
                   ) : null}
                 </div>
               ))}
             </div>
           ) : (
-            <Muted>No calls found.</Muted>
+            <MutedText>No calls found.</MutedText>
           )}
         </Section>
       </div>
     </div>
   );
-};
+}
 
 function Section({ title, children }) {
   return (
-    <div style={{ marginTop: "1.6rem" }}>
-      <div
-        style={{
-          fontSize: 14,
-          fontWeight: 900,
-          color: "#344054",
-          marginBottom: 10,
-        }}
-      >
-        {title}
-      </div>
+    <div className="mt-8">
+      <div className="mb-3 text-sm font-extrabold text-gray-700">{title}</div>
       {children}
     </div>
   );
 }
 
-function Info({ label, value }) {
+function InfoCard({ label, value }) {
   return (
-    <div
-      style={{
-        border: "1px solid #eef2f7",
-        borderRadius: 10,
-        padding: "10px 12px",
-        background: "#fff",
-      }}
-    >
-      <div style={{ fontSize: 12, color: "#667085", fontWeight: 800 }}>
-        {label}
-      </div>
-      <div style={{ fontSize: 14, fontWeight: 800 }}>{value ?? "-"}</div>
-    </div>
-  );
-}
-
-function Mini({ label, value }) {
-  return (
-    <div
-      style={{
-        background: "#f7f9fc",
-        borderRadius: 10,
-        padding: "8px 10px",
-        border: "1px solid #eef2f7",
-      }}
-    >
-      <div style={{ fontSize: 11, color: "#667085", fontWeight: 800 }}>
-        {label}
-      </div>
-      <div style={{ fontSize: 13, fontWeight: 900, color: "#101828" }}>
+    <div className="rounded-xl border border-gray-200 bg-white p-4">
+      <div className="text-xs font-extrabold text-gray-500">{label}</div>
+      <div className="mt-1 text-sm font-bold text-gray-900">
         {value ?? "-"}
       </div>
     </div>
   );
 }
 
-function Muted({ children }) {
-  return <div style={{ color: "#667085", fontSize: 14 }}>{children}</div>;
+function MiniCard({ label, value }) {
+  return (
+    <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+      <div className="text-[11px] font-extrabold text-gray-500">{label}</div>
+      <div className="mt-1 text-sm font-extrabold text-gray-900">
+        {value ?? "-"}
+      </div>
+    </div>
+  );
 }
 
-export default InterpreterDetails;
+function MutedText({ children }) {
+  return <div className="text-sm text-gray-500">{children}</div>;
+}
