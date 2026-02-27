@@ -1,6 +1,3 @@
-// InterpreterDetails.jsx
-// Shows details for a single interpreter, including personal info, address, languages, badges, performance, and call history.
-// Handles loading, error, and missing data states.
 
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -104,7 +101,7 @@ export default function InterpreterDetails() {
     ? interpreterRecord.calls.length
     : 0;
 
-  // Main UI rendering
+  
   return (
     <div className="mx-auto max-w-5xl p-4 sm:p-6">
       <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-gray-200">

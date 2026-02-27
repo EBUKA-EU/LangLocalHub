@@ -10,17 +10,13 @@ import {
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 
-// Helper to get unique values from a list, filtering out falsy values
-function getUnique(list) {
-  return Array.from(new Set(list.filter(Boolean)));
-}
 
 // Helper to extract unique native and target languages from an array
 function getNativeTargets(languages) {
   if (!Array.isArray(languages)) return { natives: "-", targets: "-" };
 
-  const natives = getUnique(languages.map((l) => l?.native));
-  const targets = getUnique(languages.map((l) => l?.target));
+  const natives = (languages.map((language) => language?.native));
+  const targets = (languages.map((language) => language?.target));
 
   return {
     natives: natives.length ? natives.join(", ") : "-",
@@ -41,7 +37,7 @@ export default function InterpreterTable() {
   } = useQuery({
     queryKey: ["interpreters"],
     queryFn: () => apiFetch("/interpreters", { token }),
-    enabled: !!token, // Only run if token is present
+    //enabled: !!token, // Only run if token is present
   });
 
   // Mutation for deleting an interpreter
@@ -58,7 +54,7 @@ export default function InterpreterTable() {
   });
 
   // Handle loading, error, and missing token states
-  if (!token) return <p>Please login again (token missing).</p>;
+  //if (!token) return <p>Please login again (token missing).</p>;
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>An error occurred - {error.message}</p>;
 

@@ -72,7 +72,7 @@ export default function AddInterpreterForm() {
       });
 
       if (!response.ok) {
-        const text = await response.text().catch(() => "");
+        const text = await response.text();
         throw new Error(text || "Failed to create interpreter");
       }
       return response.json();
@@ -110,7 +110,6 @@ export default function AddInterpreterForm() {
         accuracy: Number(formValues.performance?.accuracy ?? 0),
       },
 
-      // ✅ no date_attained sent
       badges: (formValues.badges || []).length
         ? formValues.badges
             .map((badgeItem) => ({
@@ -119,7 +118,6 @@ export default function AddInterpreterForm() {
             .filter((badgeItem) => badgeItem.badge_name)
         : undefined,
 
-      // ✅ no call_date sent
       calls: (formValues.calls || []).length
         ? formValues.calls
             .map((callItem) => ({
@@ -183,7 +181,7 @@ export default function AddInterpreterForm() {
       <div className="mx-auto max-w-5xl p-4 sm:p-6">
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
           <p className="text-sm text-gray-700">
-            Please login again (token missing).
+            Please login.
           </p>
         </div>
       </div>

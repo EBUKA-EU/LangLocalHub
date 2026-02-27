@@ -29,26 +29,8 @@ const Navbar = () => {
           Dashboard
         </div>
 
-        {/* Show login/register if not authenticated */}
-        {!isAuthenticated && (
-          <div className="flex items-center space-x-4">
-            <Link
-              to={"/login"}
-              className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
-            >
-              Login
-            </Link>
-            <Link
-              to={"/register"}
-              className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
-            >
-              Register
-            </Link>
-          </div>
-        )}
-
-        {/* Show search, notifications, and user menu if authenticated */}
-        {isAuthenticated && (
+        {/* Authenticated: show name, icons, and dropdown */}
+        {isAuthenticated ? (
           <div className="flex items-center space-x-6">
             {/* Search input (hidden on mobile) */}
             <input
@@ -106,9 +88,25 @@ const Navbar = () => {
               )}
             </div>
           </div>
+        ) : (
+          // Not authenticated: show login and register buttons, User placeholder, no bell
+          <div className="flex items-center space-x-4">
+            <FontAwesomeIcon icon={faUser} className="text-gray-400 text-xl" />
+            <span className="font-medium text-gray-600">User</span>
+            <Link
+              to={"/admin/home/login"}
+              className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
+            >
+              Login
+            </Link>
+            <Link
+              to={"/admin/home/register"}
+              className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
+            >
+              Register
+            </Link>
+          </div>
         )}
-
-        {/* Search bar and icons */}
       </nav>
     </header>
   );
