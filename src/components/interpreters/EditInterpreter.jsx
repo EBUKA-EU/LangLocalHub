@@ -1,4 +1,4 @@
-// Interpreter.jsx (Tailwind + improved UI + readable variable names)
+// Edit interpreter form with pre-filled values and update logic
 import { useEffect, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useForm, useFieldArray } from "react-hook-form";
@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthContext } from "../../context/AuthContext";
 import { apiFetch } from "../../api/apiClient";
 
+// Helper to build default form values from interpreter data
 function buildDefaultValues(interpreterData) {
   return {
     first_name: interpreterData?.first_name ?? "",
@@ -22,7 +23,8 @@ function buildDefaultValues(interpreterData) {
     },
 
     languages:
-      Array.isArray(interpreterData?.languages) && interpreterData.languages.length
+      Array.isArray(interpreterData?.languages) &&
+      interpreterData.languages.length
         ? interpreterData.languages.map((languagePair) => ({
             native: languagePair?.native ?? "",
             target: languagePair?.target ?? "",
@@ -30,18 +32,20 @@ function buildDefaultValues(interpreterData) {
         : [{ native: "", target: "" }],
 
     performance: {
-      professionalism: Number(interpreterData?.performance?.professionalism ?? 0),
+      professionalism: Number(
+        interpreterData?.performance?.professionalism ?? 0,
+      ),
       accuracy: Number(interpreterData?.performance?.accuracy ?? 0),
     },
 
-    // ✅ dates removed from FE
+    // Dates removed from FE
     badges: Array.isArray(interpreterData?.badges)
       ? interpreterData.badges.map((badgeItem) => ({
           badge_name: badgeItem?.badge_name ?? "",
         }))
       : [],
 
-    // ✅ dates removed from FE
+    // Dates removed from FE
     calls: Array.isArray(interpreterData?.calls)
       ? interpreterData.calls.map((callItem) => ({
           call_id: callItem?.call_id ?? "",
@@ -131,7 +135,9 @@ export default function EditInterpreter() {
         queryKey: ["interpreter", interpreterId],
       });
 
-      const previousInterpreterList = queryClient.getQueryData(["interpreters"]);
+      const previousInterpreterList = queryClient.getQueryData([
+        "interpreters",
+      ]);
       const previousInterpreterDetail = queryClient.getQueryData([
         "interpreter",
         interpreterId,
@@ -147,17 +153,23 @@ export default function EditInterpreter() {
           : existingList,
       );
 
-      queryClient.setQueryData(["interpreter", interpreterId], (existingDetail) => ({
-        ...(existingDetail || {}),
-        ...payload,
-      }));
+      queryClient.setQueryData(
+        ["interpreter", interpreterId],
+        (existingDetail) => ({
+          ...(existingDetail || {}),
+          ...payload,
+        }),
+      );
 
       return { previousInterpreterList, previousInterpreterDetail };
     },
 
     onError: (_error, _payload, context) => {
       if (context?.previousInterpreterList) {
-        queryClient.setQueryData(["interpreters"], context.previousInterpreterList);
+        queryClient.setQueryData(
+          ["interpreters"],
+          context.previousInterpreterList,
+        );
       }
       if (context?.previousInterpreterDetail) {
         queryClient.setQueryData(
@@ -213,7 +225,9 @@ export default function EditInterpreter() {
       calls: (formValues.calls || []).length
         ? formValues.calls
             .map((callItem) => ({
-              ...(callItem.call_id ? { call_id: String(callItem.call_id) } : {}),
+              ...(callItem.call_id
+                ? { call_id: String(callItem.call_id) }
+                : {}),
 
               client_id: String(callItem.client_id || ""),
               start_time: String(callItem.start_time || ""),
@@ -226,21 +240,29 @@ export default function EditInterpreter() {
               service_type: String(callItem.service_type || ""),
 
               ...(callItem.interpreter_comments
-                ? { interpreter_comments: String(callItem.interpreter_comments) }
+                ? {
+                    interpreter_comments: String(callItem.interpreter_comments),
+                  }
                 : {}),
               ...(callItem.client_feedback
                 ? { client_feedback: String(callItem.client_feedback) }
                 : {}),
               ...(callItem.call_rating_by_client !== "" &&
               callItem.call_rating_by_client !== undefined
-                ? { call_rating_by_client: Number(callItem.call_rating_by_client) }
+                ? {
+                    call_rating_by_client: Number(
+                      callItem.call_rating_by_client,
+                    ),
+                  }
                 : {}),
             }))
             .filter((callItem) => callItem.client_id)
         : undefined,
     };
 
-    Object.keys(payload).forEach((key) => payload[key] === undefined && delete payload[key]);
+    Object.keys(payload).forEach(
+      (key) => payload[key] === undefined && delete payload[key],
+    );
 
     patchMutation.mutate(payload);
   };
@@ -328,7 +350,9 @@ export default function EditInterpreter() {
             <div>
               <label className={labelClass}>Last Name</label>
               <input
-                {...register("last_name", { required: "Last name is required" })}
+                {...register("last_name", {
+                  required: "Last name is required",
+                })}
                 className={inputClass}
                 placeholder="Doe"
               />
@@ -345,7 +369,9 @@ export default function EditInterpreter() {
                 className={inputClass}
                 placeholder="john@example.com"
               />
-              {errors.email && <p className={errorClass}>{errors.email.message}</p>}
+              {errors.email && (
+                <p className={errorClass}>{errors.email.message}</p>
+              )}
             </div>
 
             <div>
@@ -355,7 +381,9 @@ export default function EditInterpreter() {
                 className={inputClass}
                 placeholder="medical / legal / certified / freelance"
               />
-              {errors.type && <p className={errorClass}>{errors.type.message}</p>}
+              {errors.type && (
+                <p className={errorClass}>{errors.type.message}</p>
+              )}
             </div>
           </div>
 
@@ -387,7 +415,9 @@ export default function EditInterpreter() {
               <div>
                 <label className={labelClass}>Country</label>
                 <input
-                  {...register("address.country", { required: "Country is required" })}
+                  {...register("address.country", {
+                    required: "Country is required",
+                  })}
                   className={inputClass}
                   placeholder="Canada"
                 />
@@ -395,7 +425,9 @@ export default function EditInterpreter() {
               <div>
                 <label className={labelClass}>City</label>
                 <input
-                  {...register("address.city", { required: "City is required" })}
+                  {...register("address.city", {
+                    required: "City is required",
+                  })}
                   className={inputClass}
                   placeholder="Halifax"
                 />
@@ -403,7 +435,9 @@ export default function EditInterpreter() {
               <div>
                 <label className={labelClass}>Province</label>
                 <input
-                  {...register("address.province", { required: "Province is required" })}
+                  {...register("address.province", {
+                    required: "Province is required",
+                  })}
                   className={inputClass}
                   placeholder="Nova Scotia"
                 />
@@ -485,7 +519,9 @@ export default function EditInterpreter() {
                   min="0"
                   max="100"
                   step="1"
-                  {...register("performance.professionalism", { valueAsNumber: true })}
+                  {...register("performance.professionalism", {
+                    valueAsNumber: true,
+                  })}
                   className={inputClass}
                 />
               </div>
@@ -694,7 +730,9 @@ export default function EditInterpreter() {
                         type="number"
                         min="1"
                         max="5"
-                        {...register(`calls.${callIndex}.call_rating_by_client`)}
+                        {...register(
+                          `calls.${callIndex}.call_rating_by_client`,
+                        )}
                         className={inputClass}
                       />
                     </div>

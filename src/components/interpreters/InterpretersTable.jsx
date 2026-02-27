@@ -1,3 +1,4 @@
+// Table of interpreters with actions and language summary
 import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -9,10 +10,12 @@ import {
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 
+// Helper to get unique values from a list, filtering out falsy values
 function getUnique(list) {
   return Array.from(new Set(list.filter(Boolean)));
 }
 
+// Helper to extract unique native and target languages from an array
 function getNativeTargets(languages) {
   if (!Array.isArray(languages)) return { natives: "-", targets: "-" };
 
@@ -30,6 +33,7 @@ export default function InterpreterTable() {
   const queryClient = useQueryClient();
   const { token } = useAuthContext();
 
+  // Fetch interpreters from the API
   const {
     data: interpreters = [],
     isLoading,
@@ -37,14 +41,15 @@ export default function InterpreterTable() {
   } = useQuery({
     queryKey: ["interpreters"],
     queryFn: () => apiFetch("/interpreters", { token }),
-    enabled: !!token, // if your backend requires auth
+    enabled: !!token, // Only run if token is present
   });
 
+  // Mutation for deleting an interpreter
   const deleteMutation = useMutation({
     mutationFn: (id) =>
       apiFetch(`/interpreters/${id}`, { method: "DELETE", token }),
 
-    // ✅ remove immediately from UI
+    // Remove interpreter from UI immediately on success
     onSuccess: (_data, id) => {
       queryClient.setQueryData(["interpreters"], (old = []) =>
         Array.isArray(old) ? old.filter((x) => x._id !== id) : old,
@@ -52,6 +57,7 @@ export default function InterpreterTable() {
     },
   });
 
+  // Handle loading, error, and missing token states
   if (!token) return <p>Please login again (token missing).</p>;
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>An error occurred - {error.message}</p>;

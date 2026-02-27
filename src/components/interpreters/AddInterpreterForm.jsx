@@ -1,17 +1,22 @@
-// AddInterpreterForm.jsx (Tailwind + improved UI + readable variable names)
-// ✅ Dates removed from FE (badges.date_attained, calls.call_date) so backend handles dates.
+// Import necessary hooks and utilities
 import { useNavigate } from "react-router-dom";
 import { useForm, useFieldArray } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuthContext } from "../../context/AuthContext";
 
+// Base URL for the backend API
 const apiURL = "https://nestjs-backend-api-wotz.onrender.com";
 
+// Main form component for adding a new interpreter
 export default function AddInterpreterForm() {
+  // Navigation hook for redirecting
   const navigate = useNavigate();
+  // React Query client for cache management
   const queryClient = useQueryClient();
+  // Get authentication token from context
   const { token } = useAuthContext();
 
+  // Initialize the form with default values and validation
   const {
     register,
     handleSubmit,
@@ -32,26 +37,31 @@ export default function AddInterpreterForm() {
     },
   });
 
+  // Manage dynamic language fields
   const {
     fields: languageFields,
     append: appendLanguage,
     remove: removeLanguage,
   } = useFieldArray({ control, name: "languages" });
 
+  // Manage dynamic badge fields
   const {
     fields: badgeFields,
     append: appendBadge,
     remove: removeBadge,
   } = useFieldArray({ control, name: "badges" });
 
+  // Manage dynamic call fields
   const {
     fields: callFields,
     append: appendCall,
     remove: removeCall,
   } = useFieldArray({ control, name: "calls" });
 
+  // Mutation for creating a new interpreter
   const createMutation = useMutation({
     mutationFn: async (payload) => {
+      // Send POST request to create interpreter
       const response = await fetch(`${apiURL}/interpreters`, {
         method: "POST",
         headers: {
@@ -113,7 +123,9 @@ export default function AddInterpreterForm() {
       calls: (formValues.calls || []).length
         ? formValues.calls
             .map((callItem) => ({
-              ...(callItem.call_id ? { call_id: String(callItem.call_id) } : {}),
+              ...(callItem.call_id
+                ? { call_id: String(callItem.call_id) }
+                : {}),
               client_id: String(callItem.client_id || ""),
               start_time: String(callItem.start_time || ""),
               mins: Number(callItem.mins),
@@ -125,21 +137,29 @@ export default function AddInterpreterForm() {
               service_type: String(callItem.service_type || ""),
 
               ...(callItem.interpreter_comments
-                ? { interpreter_comments: String(callItem.interpreter_comments) }
+                ? {
+                    interpreter_comments: String(callItem.interpreter_comments),
+                  }
                 : {}),
               ...(callItem.client_feedback
                 ? { client_feedback: String(callItem.client_feedback) }
                 : {}),
               ...(callItem.call_rating_by_client !== undefined &&
               callItem.call_rating_by_client !== ""
-                ? { call_rating_by_client: Number(callItem.call_rating_by_client) }
+                ? {
+                    call_rating_by_client: Number(
+                      callItem.call_rating_by_client,
+                    ),
+                  }
                 : {}),
             }))
             .filter((callItem) => callItem.client_id)
         : undefined,
     };
 
-    Object.keys(payload).forEach((key) => payload[key] === undefined && delete payload[key]);
+    Object.keys(payload).forEach(
+      (key) => payload[key] === undefined && delete payload[key],
+    );
 
     createMutation.mutate(payload);
   };
@@ -162,7 +182,9 @@ export default function AddInterpreterForm() {
     return (
       <div className="mx-auto max-w-5xl p-4 sm:p-6">
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-          <p className="text-sm text-gray-700">Please login again (token missing).</p>
+          <p className="text-sm text-gray-700">
+            Please login again (token missing).
+          </p>
         </div>
       </div>
     );
@@ -181,7 +203,9 @@ export default function AddInterpreterForm() {
               Create an interpreter record (dates are handled by the backend).
             </p>
             {!isDirty && (
-              <p className="mt-2 text-xs text-gray-400">Fill the form to continue.</p>
+              <p className="mt-2 text-xs text-gray-400">
+                Fill the form to continue.
+              </p>
             )}
           </div>
 
@@ -219,7 +243,9 @@ export default function AddInterpreterForm() {
             <div>
               <label className={labelClass}>First Name</label>
               <input
-                {...register("first_name", { required: "First name is required" })}
+                {...register("first_name", {
+                  required: "First name is required",
+                })}
                 className={inputClass}
                 placeholder="John"
               />
@@ -231,7 +257,9 @@ export default function AddInterpreterForm() {
             <div>
               <label className={labelClass}>Last Name</label>
               <input
-                {...register("last_name", { required: "Last name is required" })}
+                {...register("last_name", {
+                  required: "Last name is required",
+                })}
                 className={inputClass}
                 placeholder="Doe"
               />
@@ -246,12 +274,17 @@ export default function AddInterpreterForm() {
                 type="email"
                 {...register("email", {
                   required: "Email is required",
-                  pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid email" },
+                  pattern: {
+                    value: /^\S+@\S+\.\S+$/,
+                    message: "Invalid email",
+                  },
                 })}
                 className={inputClass}
                 placeholder="john@example.com"
               />
-              {errors.email && <p className={errorClass}>{errors.email.message}</p>}
+              {errors.email && (
+                <p className={errorClass}>{errors.email.message}</p>
+              )}
             </div>
 
             <div>
@@ -261,13 +294,17 @@ export default function AddInterpreterForm() {
                 className={inputClass}
                 placeholder="certified / freelance / medical / legal"
               />
-              {errors.type && <p className={errorClass}>{errors.type.message}</p>}
+              {errors.type && (
+                <p className={errorClass}>{errors.type.message}</p>
+              )}
             </div>
 
             {/* Active switch */}
             <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
               <p className="text-sm font-semibold text-gray-900">Active</p>
-              <p className={helpClass}>Toggle if the interpreter is available for work.</p>
+              <p className={helpClass}>
+                Toggle if the interpreter is available for work.
+              </p>
 
               <div className="mt-3 flex items-center justify-between">
                 <span className="text-sm text-gray-700">Available</span>
@@ -292,7 +329,9 @@ export default function AddInterpreterForm() {
               <div>
                 <label className={labelClass}>Country</label>
                 <input
-                  {...register("address.country", { required: "Country is required" })}
+                  {...register("address.country", {
+                    required: "Country is required",
+                  })}
                   className={inputClass}
                   placeholder="Canada"
                 />
@@ -304,7 +343,9 @@ export default function AddInterpreterForm() {
               <div>
                 <label className={labelClass}>City</label>
                 <input
-                  {...register("address.city", { required: "City is required" })}
+                  {...register("address.city", {
+                    required: "City is required",
+                  })}
                   className={inputClass}
                   placeholder="Halifax"
                 />
@@ -316,12 +357,16 @@ export default function AddInterpreterForm() {
               <div>
                 <label className={labelClass}>Province/State</label>
                 <input
-                  {...register("address.province", { required: "Province is required" })}
+                  {...register("address.province", {
+                    required: "Province is required",
+                  })}
                   className={inputClass}
                   placeholder="Nova Scotia"
                 />
                 {errors.address?.province && (
-                  <p className={errorClass}>{errors.address.province.message}</p>
+                  <p className={errorClass}>
+                    {errors.address.province.message}
+                  </p>
                 )}
               </div>
 
@@ -335,7 +380,9 @@ export default function AddInterpreterForm() {
                   placeholder="B3H 1Y3"
                 />
                 {errors.address?.postal_code && (
-                  <p className={errorClass}>{errors.address.postal_code.message}</p>
+                  <p className={errorClass}>
+                    {errors.address.postal_code.message}
+                  </p>
                 )}
               </div>
             </div>
@@ -445,7 +492,9 @@ export default function AddInterpreterForm() {
                   className={inputClass}
                 />
                 {errors.performance?.accuracy && (
-                  <p className={errorClass}>{errors.performance.accuracy.message}</p>
+                  <p className={errorClass}>
+                    {errors.performance.accuracy.message}
+                  </p>
                 )}
               </div>
             </div>
@@ -665,12 +714,16 @@ export default function AddInterpreterForm() {
                     </div>
 
                     <div>
-                      <label className={labelClass}>Client Rating (optional)</label>
+                      <label className={labelClass}>
+                        Client Rating (optional)
+                      </label>
                       <input
                         type="number"
                         min="1"
                         max="5"
-                        {...register(`calls.${callIndex}.call_rating_by_client`)}
+                        {...register(
+                          `calls.${callIndex}.call_rating_by_client`,
+                        )}
                         className={inputClass}
                       />
                     </div>
@@ -685,7 +738,9 @@ export default function AddInterpreterForm() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label className={labelClass}>Interpreter Comments (optional)</label>
+                      <label className={labelClass}>
+                        Interpreter Comments (optional)
+                      </label>
                       <textarea
                         rows={2}
                         {...register(`calls.${callIndex}.interpreter_comments`)}
@@ -695,7 +750,9 @@ export default function AddInterpreterForm() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label className={labelClass}>Client Feedback (optional)</label>
+                      <label className={labelClass}>
+                        Client Feedback (optional)
+                      </label>
                       <textarea
                         rows={2}
                         {...register(`calls.${callIndex}.client_feedback`)}

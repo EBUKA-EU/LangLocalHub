@@ -2,11 +2,13 @@ import { Outlet } from "react-router-dom";
 import Header from "../header/Header";
 import Footer from "../home/Footer";
 
+// Layout for all public-facing pages (not admin)
 export default function PublicLayout() {
   return (
     <div className="min-h-screen bg-slate-950 text-white">
       <Header />
       <div className="pt-16">
+        {/* Render the current route's component */}
         <Outlet />
         <Footer />
       </div>

@@ -1,7 +1,8 @@
+// Sidebar component for homepage or dashboard
 export default function Sidebar({ children }) {
-    return (
-      <div
-        className="
+  return (
+    <div
+      className="
           w-[64px]
           hover:w-[256px]
           transition-all duration-300
@@ -10,8 +11,9 @@ export default function Sidebar({ children }) {
           bg-gray-900 text-white
           overflow-hidden
         "
-      >
-        {children}
-      </div>
-    );
+    >
+      {/* Sidebar content (passed as children) */}
+      {children}
+    </div>
+  );
 }

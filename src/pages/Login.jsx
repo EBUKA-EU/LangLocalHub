@@ -20,9 +20,11 @@
 //   const loginMutation = useMutation({
 //     mutationFn: async (data) => {
 //       const response = await fetch(`${apiURL}/login`, {
+// Retrieve the authentication context to manage user tokens and information
 //         method: 'POST',
 //         headers: {'Content-type': 'application/json'},
 //         body: JSON.stringify(data)
+// Define the mutation for logging in the user
 //       });
 
 //       // Unsuccessful response handling
@@ -45,6 +47,7 @@
 //     },
 //     onError: (err) => {
 //       console.error(err);
+// Store the received token and user information in context
 //     }
 //   })
 
@@ -53,6 +56,7 @@
 //       <h2 style={{ textAlign: 'center', marginBottom: '1.5rem' }}>Login</h2>
 //       <form onSubmit={handleSubmit(onSubmit)}>
 //         <div style={{ marginBottom: '1rem' }}>
+// Handle form submission by triggering the login mutation
 //           <label htmlFor="email" style={{ display: 'block', marginBottom: 4 }}>Email</label>
 //           <input
 //             {...register('email', { required: 'Email required', pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Invalid email' } })}
@@ -122,10 +126,10 @@ export default function Login() {
     },
     onSuccess: (data) => {
       const token = data.token;
-      const user = data.user
+      const user = data.user;
       setToken(token);
       setUser(user);
-      
+
       navigate("/admin/home", { replace: true });
     },
   });

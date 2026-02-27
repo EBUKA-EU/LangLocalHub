@@ -4,15 +4,19 @@ import { faBell, faUser, faCaretDown } from "@fortawesome/free-solid-svg-icons";
 import { useAuthContext } from "../../context/AuthContext";
 import { Link } from "react-router-dom";
 
-
+// Top navigation bar for the admin dashboard
 const Navbar = () => {
+  // State for user and notification dropdowns
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isNotificationDropdownOpen, setIsNotificationDropdownOpen] =
     useState(false);
 
+  // Get authentication state and user info from context
   const { isAuthenticated, user } = useAuthContext();
 
+  // Toggle user dropdown
   const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
+  // Toggle notification dropdown
   const toggleNotificationDropdown = () =>
     setIsNotificationDropdownOpen(!isNotificationDropdownOpen);
 
@@ -25,25 +29,35 @@ const Navbar = () => {
           Dashboard
         </div>
 
+        {/* Show login/register if not authenticated */}
         {!isAuthenticated && (
-          /* Login Button */
           <div className="flex items-center space-x-4">
-            <Link to={"/login"} className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300">
+            <Link
+              to={"/login"}
+              className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
+            >
               Login
             </Link>
-            <Link to={"/register"} className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300">
+            <Link
+              to={"/register"}
+              className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
+            >
               Register
             </Link>
           </div>
-        )} {isAuthenticated && (
+        )}
+
+        {/* Show search, notifications, and user menu if authenticated */}
+        {isAuthenticated && (
           <div className="flex items-center space-x-6">
+            {/* Search input (hidden on mobile) */}
             <input
               type="text"
               placeholder="Search"
               className="hidden md:block px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring focus:border-black-300 transition-all duration-300"
             />
 
-            {/* Notification icon */}
+            {/* Notification icon and dropdown */}
             <div className="relative flex items-center">
               <button
                 className="h-8 w-6 text-gray-500"
@@ -54,8 +68,7 @@ const Navbar = () => {
                   2
                 </span>
               </button>
-
-              {/* Notification dropdown */}
+              {/* Notification dropdown (shown if open) */}
               {isNotificationDropdownOpen && (
                 <div className="absolute top-8 right-0 mt-4 z-2 w-96 bg-white rounded-xl shadow flex-col justify-start items-start inline-flex">
                   {/* Notification dropdown content here */}
@@ -70,7 +83,9 @@ const Navbar = () => {
                 onClick={toggleDropdown}
               >
                 <FontAwesomeIcon icon={faUser} />
-                <span className="hidden md:block font-medium">{user?.name || 'User'}</span>
+                <span className="hidden md:block font-medium">
+                  {user?.name || "User"}
+                </span>
                 <FontAwesomeIcon icon={faCaretDown} />
               </button>
 

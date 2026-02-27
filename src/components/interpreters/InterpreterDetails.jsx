@@ -1,9 +1,13 @@
-// InterpreterDetails.jsx (Tailwind + improved UI + readable variable names)
+// InterpreterDetails.jsx
+// Shows details for a single interpreter, including personal info, address, languages, badges, performance, and call history.
+// Handles loading, error, and missing data states.
+
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useAuthContext } from "../../context/AuthContext";
 import { apiFetch } from "../../api/apiClient";
 
+// Helper to format date/time values for display
 function formatDateTime(value) {
   if (!value) return "-";
   try {
@@ -20,6 +24,7 @@ export default function InterpreterDetails() {
   const { interpreterId } = useParams();
   const { token } = useAuthContext();
 
+  // Fetch interpreter details from the API
   const {
     data: interpreterRecord,
     isLoading,
@@ -30,26 +35,33 @@ export default function InterpreterDetails() {
     enabled: !!interpreterId && !!token,
   });
 
+  // Handle missing token
   if (!token) {
     return (
       <div className="mx-auto max-w-5xl p-4 sm:p-6">
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-          <p className="text-sm text-gray-700">Please login again (token missing).</p>
+          <p className="text-sm text-gray-700">
+            Please login again (token missing).
+          </p>
         </div>
       </div>
     );
   }
 
+  // Handle loading state
   if (isLoading) {
     return (
       <div className="mx-auto max-w-5xl p-4 sm:p-6">
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-          <p className="text-sm text-gray-700">Loading interpreter details...</p>
+          <p className="text-sm text-gray-700">
+            Loading interpreter details...
+          </p>
         </div>
       </div>
     );
   }
 
+  // Handle error state
   if (error) {
     return (
       <div className="mx-auto max-w-5xl p-4 sm:p-6">
@@ -60,6 +72,7 @@ export default function InterpreterDetails() {
     );
   }
 
+  // Handle missing data
   if (!interpreterRecord) {
     return (
       <div className="mx-auto max-w-5xl p-4 sm:p-6">
@@ -71,26 +84,27 @@ export default function InterpreterDetails() {
   }
 
   // Safe fallbacks for naming differences
-  const firstName = interpreterRecord.first_name || interpreterRecord.firstName || "-";
-  const lastName = interpreterRecord.last_name || interpreterRecord.lastName || "-";
+  const firstName =
+    interpreterRecord.first_name || interpreterRecord.firstName || "-";
+  const lastName =
+    interpreterRecord.last_name || interpreterRecord.lastName || "-";
   const email = interpreterRecord.email || "-";
-
   const interpreterCode =
     interpreterRecord.interpreter_id || interpreterRecord.interpreterId || "-";
-
   const isActive =
     typeof interpreterRecord.is_active === "boolean"
       ? interpreterRecord.is_active
       : Boolean(interpreterRecord.isActive);
-
   const interpreterType = interpreterRecord.type || "-";
-  const dateJoinedRaw = interpreterRecord.date_joined || interpreterRecord.dateJoined || "-";
-  const dateJoined = dateJoinedRaw === "-" ? "-" : formatDateTime(dateJoinedRaw);
-
+  const dateJoinedRaw =
+    interpreterRecord.date_joined || interpreterRecord.dateJoined || "-";
+  const dateJoined =
+    dateJoinedRaw === "-" ? "-" : formatDateTime(dateJoinedRaw);
   const numberOfCalls = Array.isArray(interpreterRecord.calls)
     ? interpreterRecord.calls.length
     : 0;
 
+  // Main UI rendering
   return (
     <div className="mx-auto max-w-5xl p-4 sm:p-6">
       <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-gray-200">
@@ -104,7 +118,6 @@ export default function InterpreterDetails() {
               Viewing full interpreter record
             </p>
           </div>
-
           <div className="flex gap-2">
             <button
               type="button"
@@ -113,17 +126,17 @@ export default function InterpreterDetails() {
             >
               Back
             </button>
-
             <button
               type="button"
-              onClick={() => navigate(`/admin/interpreters/${interpreterRecord._id}/edit`)}
+              onClick={() =>
+                navigate(`/admin/interpreters/${interpreterRecord._id}/edit`)
+              }
               className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
             >
               Edit
             </button>
           </div>
         </div>
-
         {/* Top summary */}
         <div className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -133,12 +146,10 @@ export default function InterpreterDetails() {
               </div>
               <div className="text-sm text-gray-600">{email}</div>
             </div>
-
             <div className="flex flex-wrap gap-2">
               <span className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700">
                 ID: {interpreterCode}
               </span>
-
               <span
                 className={[
                   "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold",
@@ -149,14 +160,12 @@ export default function InterpreterDetails() {
               >
                 {isActive ? "Active" : "Inactive"}
               </span>
-
               <span className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700">
                 Type: {interpreterType}
               </span>
             </div>
           </div>
         </div>
-
         {/* Grid info */}
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <InfoCard label="Database _id" value={interpreterRecord._id} />
@@ -166,14 +175,19 @@ export default function InterpreterDetails() {
           <InfoCard label="Email" value={email} />
           <InfoCard label="Date Joined" value={dateJoined} />
         </div>
-
         {/* Address */}
         <Section title="Address">
           {interpreterRecord.address ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <InfoCard label="Country" value={interpreterRecord.address.country} />
+              <InfoCard
+                label="Country"
+                value={interpreterRecord.address.country}
+              />
               <InfoCard label="City" value={interpreterRecord.address.city} />
-              <InfoCard label="Province" value={interpreterRecord.address.province} />
+              <InfoCard
+                label="Province"
+                value={interpreterRecord.address.province}
+              />
               <InfoCard
                 label="Postal Code"
                 value={interpreterRecord.address.postal_code}
@@ -183,34 +197,36 @@ export default function InterpreterDetails() {
             <MutedText>No address for this interpreter</MutedText>
           )}
         </Section>
-
         {/* Languages */}
         <Section title="Languages">
           {Array.isArray(interpreterRecord.languages) &&
           interpreterRecord.languages.length ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {interpreterRecord.languages.map((languagePair, languageIndex) => (
-                <div
-                  key={`${languagePair?.native}-${languagePair?.target}-${languageIndex}`}
-                  className="rounded-xl border border-gray-200 bg-white p-4"
-                >
-                  <div className="text-xs font-semibold text-gray-500">
-                    Native → Target
+              {interpreterRecord.languages.map(
+                (languagePair, languageIndex) => (
+                  <div
+                    key={`${languagePair?.native}-${languagePair?.target}-${languageIndex}`}
+                    className="rounded-xl border border-gray-200 bg-white p-4"
+                  >
+                    <div className="text-xs font-semibold text-gray-500">
+                      Native → Target
+                    </div>
+                    <div className="mt-1 text-sm font-bold text-gray-900">
+                      {languagePair?.native || "-"} →{" "}
+                      {languagePair?.target || "-"}
+                    </div>
                   </div>
-                  <div className="mt-1 text-sm font-bold text-gray-900">
-                    {languagePair?.native || "-"} → {languagePair?.target || "-"}
-                  </div>
-                </div>
-              ))}
+                ),
+              )}
             </div>
           ) : (
             <MutedText>No languages found.</MutedText>
           )}
         </Section>
-
         {/* Badges */}
         <Section title="Badges">
-          {Array.isArray(interpreterRecord.badges) && interpreterRecord.badges.length ? (
+          {Array.isArray(interpreterRecord.badges) &&
+          interpreterRecord.badges.length ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {interpreterRecord.badges.map((badgeItem, badgeIndex) => (
                 <div
@@ -221,7 +237,10 @@ export default function InterpreterDetails() {
                     {badgeItem?.badge_name || "-"}
                   </div>
                   <div className="mt-1 text-sm text-gray-600">
-                    Date attained: {badgeItem?.date_attained ? formatDateTime(badgeItem.date_attained) : "-"}
+                    Date attained:{" "}
+                    {badgeItem?.date_attained
+                      ? formatDateTime(badgeItem.date_attained)
+                      : "-"}
                   </div>
                 </div>
               ))}
@@ -230,7 +249,6 @@ export default function InterpreterDetails() {
             <MutedText>No badges found.</MutedText>
           )}
         </Section>
-
         {/* Performance */}
         <Section title="Performance">
           {interpreterRecord.performance ? (
@@ -239,16 +257,19 @@ export default function InterpreterDetails() {
                 label="Professionalism"
                 value={interpreterRecord.performance.professionalism}
               />
-              <InfoCard label="Accuracy" value={interpreterRecord.performance.accuracy} />
+              <InfoCard
+                label="Accuracy"
+                value={interpreterRecord.performance.accuracy}
+              />
             </div>
           ) : (
             <MutedText>No performance data found.</MutedText>
           )}
         </Section>
-
         {/* Calls */}
         <Section title={`Calls (${numberOfCalls})`}>
-          {Array.isArray(interpreterRecord.calls) && interpreterRecord.calls.length ? (
+          {Array.isArray(interpreterRecord.calls) &&
+          interpreterRecord.calls.length ? (
             <div className="space-y-3">
               {interpreterRecord.calls.map((callItem, callIndex) => (
                 <div
@@ -262,27 +283,28 @@ export default function InterpreterDetails() {
                         ({callItem?.service_type || "-"})
                       </span>
                     </div>
-
                     <div className="text-sm text-gray-600">
-                      {callItem?.call_date ? formatDateTime(callItem.call_date) : "-"} •{" "}
-                      {callItem?.start_time || "-"}
+                      {callItem?.call_date
+                        ? formatDateTime(callItem.call_date)
+                        : "-"}{" "}
+                      • {callItem?.start_time || "-"}
                     </div>
                   </div>
-
                   <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                     <MiniCard label="Client ID" value={callItem?.client_id} />
                     <MiniCard label="Minutes" value={callItem?.mins} />
                     <MiniCard label="Pay" value={callItem?.pay} />
                     <MiniCard label="Billable" value={callItem?.billable} />
                     <MiniCard label="Dropped" value={callItem?.dropped} />
-                    <MiniCard label="Rating" value={callItem?.call_rating_by_client} />
+                    <MiniCard
+                      label="Rating"
+                      value={callItem?.call_rating_by_client}
+                    />
                   </div>
-
                   <div className="mt-3 text-sm text-gray-700">
                     <span className="font-semibold">Status:</span>{" "}
                     {callItem?.status || "-"}
                   </div>
-
                   {callItem?.client_feedback ? (
                     <div className="mt-2 text-sm text-gray-700">
                       <span className="font-semibold">Client feedback:</span>{" "}
@@ -301,6 +323,7 @@ export default function InterpreterDetails() {
   );
 }
 
+// Section component for grouping details
 function Section({ title, children }) {
   return (
     <div className="mt-8">
@@ -310,17 +333,17 @@ function Section({ title, children }) {
   );
 }
 
+// InfoCard for displaying a label and value
 function InfoCard({ label, value }) {
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-4">
       <div className="text-xs font-extrabold text-gray-500">{label}</div>
-      <div className="mt-1 text-sm font-bold text-gray-900">
-        {value ?? "-"}
-      </div>
+      <div className="mt-1 text-sm font-bold text-gray-900">{value ?? "-"}</div>
     </div>
   );
 }
 
+// MiniCard for call details
 function MiniCard({ label, value }) {
   return (
     <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
@@ -332,6 +355,7 @@ function MiniCard({ label, value }) {
   );
 }
 
+// MutedText for subtle messages
 function MutedText({ children }) {
   return <div className="text-sm text-gray-500">{children}</div>;
 }

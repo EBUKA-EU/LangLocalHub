@@ -1,3 +1,4 @@
+// Dropdown for sign-in options, showing available portals
 import { Link } from "react-router-dom";
 import { portalLinks } from "../../data/portalLinks";
 import PortalItem from "./PortalItem";
@@ -5,10 +6,12 @@ import PortalItem from "./PortalItem";
 export default function SigninOptions() {
   return (
     <div className="relative inline-block group">
+      {/* Sign In button triggers dropdown on hover/focus */}
       <button className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:opacity-95 transition focus:outline-none">
-        Sign In <span className="text-slate-950/70">▾</span>
+        Sign In <span className="text-slate-950/70">▼</span>
       </button>
 
+      {/* Dropdown menu for portal sign-in options */}
       <div
         role="menu"
         className="
@@ -20,6 +23,7 @@ export default function SigninOptions() {
         "
       >
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40">
+          {/* Dropdown header */}
           <div className="px-4 py-3 border-b border-white/10">
             <div className="text-xs uppercase tracking-wider text-white/50">
               Choose a portal
@@ -29,6 +33,7 @@ export default function SigninOptions() {
             </div>
           </div>
 
+          {/* List of portal sign-in options */}
           <div className="p-2">
             {portalLinks.map((p) => (
               <PortalItem
@@ -41,13 +46,14 @@ export default function SigninOptions() {
             ))}
           </div>
 
+          {/* Footer with registration link */}
           <div className="px-4 py-3 border-t border-white/10 text-xs text-white/60">
             New here?{" "}
             <Link className="text-cyan-300 hover:text-cyan-200" to="/register">
               Create an account
             </Link>
           </div>
-      </div>
+        </div>
       </div>
     </div>
   );

@@ -1,11 +1,14 @@
-import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
-import Navbar from './Navbar';
-import Sidebar from './Sidebar';
+// Layout for all admin dashboard pages
+import { useState } from "react";
+import { Outlet } from "react-router-dom";
+import Navbar from "./Navbar";
+import Sidebar from "./Sidebar";
 
 const AdminLayout = () => {
+  // State to control sidebar collapse/expand
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
+  // Toggle sidebar collapse state
   const toggleSidebar = () => {
     setIsSidebarCollapsed(!isSidebarCollapsed);
   };
