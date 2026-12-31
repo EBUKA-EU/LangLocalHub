@@ -1,9 +1,8 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { setSessionExpiredHandler } from "../api/apiClient";
-
-const AuthContext = createContext();
+import { AuthContext } from "./useAuthContext";
 
 // sessionStorage survives a refresh and is cleared when the tab closes
 const STORAGE_KEY = "langlocalhub.session";
@@ -75,5 +74,3 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 };
-
-export const useAuthContext = () => useContext(AuthContext);

@@ -2,7 +2,7 @@
 import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAuthContext } from "../../context/AuthContext";
+import { useAuthContext } from "../../context/useAuthContext";
 import { apiFetch } from "../../api/apiClient";
 import {
   faCircleInfo,
@@ -40,7 +40,6 @@ export default function InterpreterTable() {
   } = useQuery({
     queryKey: ["interpreters"],
     queryFn: () => apiFetch("/interpreters", { token }),
-    //enabled: !!token, // Only run if token is present
   });
 
   // Mutation for deleting an interpreter
@@ -56,8 +55,7 @@ export default function InterpreterTable() {
     },
   });
 
-  // Handle loading, error, and missing token states
-  //if (!token) return <p>Please login again (token missing).</p>;
+  // Handle loading and error states
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>An error occurred - {error.message}</p>;
 

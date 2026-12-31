@@ -1,7 +1,7 @@
 // Page for adding an interpreter
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAuthContext } from "../../context/AuthContext";
+import { useAuthContext } from "../../context/useAuthContext";
 import { apiFetch } from "../../api/apiClient";
 import InterpreterForm from "./InterpreterForm";
 import { toFormValues } from "./interpreterFormData";

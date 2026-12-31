@@ -1,7 +1,7 @@
 // Page for editing an interpreter
 import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAuthContext } from "../../context/AuthContext";
+import { useAuthContext } from "../../context/useAuthContext";
 import { apiFetch } from "../../api/apiClient";
 import InterpreterForm from "./InterpreterForm";
 import { toFormValues } from "./interpreterFormData";

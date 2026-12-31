@@ -1,6 +1,6 @@
 // Hero section for the homepage: introduction, main buttons and access levels
 import { Link } from "react-router-dom";
-import { useAuthContext } from "../../context/AuthContext";
+import { useAuthContext } from "../../context/useAuthContext";
 import { accessLevels } from "../../data/accessLevels";
 
 export default function Hero() {
