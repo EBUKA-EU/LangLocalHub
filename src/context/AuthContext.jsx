@@ -43,7 +43,7 @@ export const AuthProvider = ({ children }) => {
     setQueryClient(new QueryClient());
   };
 
-  const login = ({ token, user }) => changeSession({ token, user });
+  const login = ({ token, role, user }) => changeSession({ token, role, user });
 
   const logout = (options) => {
     changeSession(null, options);
@@ -64,6 +64,8 @@ export const AuthProvider = ({ children }) => {
         token,
         user: session?.user ?? null,
         isAuthenticated: !!token,
+        // Only decides what is shown; the backend checks the role on every request
+        isAdmin: session?.role === "admin",
         sessionExpired,
         login,
         logout,

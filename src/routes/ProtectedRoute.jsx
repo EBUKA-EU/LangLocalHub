@@ -15,13 +15,16 @@
 
 // export default ProtectedRoute;
 
-// Route guard for protecting admin routes
+// Route guard: requires a login, and an admin account when adminOnly is set
 import { Navigate } from "react-router-dom";
 import { useAuthContext } from "../context/AuthContext";
 
-export default function ProtectedRoute({ children }) {
-  // Get authentication status from context
-  const { isAuthenticated } = useAuthContext();
-  // If authenticated, render children (protected content); otherwise, redirect to login
-  return isAuthenticated ? children : <Navigate to="/login" replace />;
+export default function ProtectedRoute({ children, adminOnly = false }) {
+  const { isAuthenticated, isAdmin } = useAuthContext();
+
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (adminOnly && !isAdmin) {
+    return <Navigate to="/admin/interpreters" replace />;
+  }
+  return children;
 }

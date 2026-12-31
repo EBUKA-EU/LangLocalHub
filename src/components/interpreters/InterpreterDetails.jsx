@@ -19,7 +19,7 @@ function formatDateTime(value) {
 export default function InterpreterDetails() {
   const navigate = useNavigate();
   const { interpreterId } = useParams();
-  const { token } = useAuthContext();
+  const { token, isAdmin } = useAuthContext();
 
   // Fetch interpreter details from the API
   const {
@@ -112,7 +112,9 @@ export default function InterpreterDetails() {
               Interpreter Details
             </h2>
             <p className="mt-1 text-sm text-gray-500">
-              Viewing full interpreter record
+              {isAdmin
+                ? "Viewing full interpreter record"
+                : "Viewing public profile"}
             </p>
           </div>
           <div className="flex gap-2">
@@ -123,15 +125,17 @@ export default function InterpreterDetails() {
             >
               Back
             </button>
-            <button
-              type="button"
-              onClick={() =>
-                navigate(`/admin/interpreters/${interpreterRecord._id}/edit`)
-              }
-              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
-            >
-              Edit
-            </button>
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() =>
+                  navigate(`/admin/interpreters/${interpreterRecord._id}/edit`)
+                }
+                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+              >
+                Edit
+              </button>
+            )}
           </div>
         </div>
         {/* Top summary */}
@@ -141,12 +145,16 @@ export default function InterpreterDetails() {
               <div className="text-lg font-bold text-gray-900">
                 {firstName} {lastName}
               </div>
-              <div className="text-sm text-gray-600">{email}</div>
+              {isAdmin && (
+                <div className="text-sm text-gray-600">{email}</div>
+              )}
             </div>
             <div className="flex flex-wrap gap-2">
-              <span className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700">
-                ID: {interpreterCode}
-              </span>
+              {isAdmin && (
+                <span className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700">
+                  ID: {interpreterCode}
+                </span>
+              )}
               <span
                 className={[
                   "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold",
@@ -166,34 +174,38 @@ export default function InterpreterDetails() {
         {/* Grid info */}
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <InfoCard label="Database _id" value={interpreterRecord._id} />
-          <InfoCard label="Interpreter ID" value={interpreterCode} />
+          {isAdmin && (
+            <InfoCard label="Interpreter ID" value={interpreterCode} />
+          )}
           <InfoCard label="First Name" value={firstName} />
           <InfoCard label="Last Name" value={lastName} />
-          <InfoCard label="Email" value={email} />
+          {isAdmin && <InfoCard label="Email" value={email} />}
           <InfoCard label="Date Joined" value={dateJoined} />
         </div>
-        {/* Address */}
-        <Section title="Address">
-          {interpreterRecord.address ? (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <InfoCard
-                label="Country"
-                value={interpreterRecord.address.country}
-              />
-              <InfoCard label="City" value={interpreterRecord.address.city} />
-              <InfoCard
-                label="Province"
-                value={interpreterRecord.address.province}
-              />
-              <InfoCard
-                label="Postal Code"
-                value={interpreterRecord.address.postal_code}
-              />
-            </div>
-          ) : (
-            <MutedText>No address for this interpreter</MutedText>
-          )}
-        </Section>
+        {/* Address (the backend sends it to admins only) */}
+        {isAdmin && (
+          <Section title="Address">
+            {interpreterRecord.address ? (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <InfoCard
+                  label="Country"
+                  value={interpreterRecord.address.country}
+                />
+                <InfoCard label="City" value={interpreterRecord.address.city} />
+                <InfoCard
+                  label="Province"
+                  value={interpreterRecord.address.province}
+                />
+                <InfoCard
+                  label="Postal Code"
+                  value={interpreterRecord.address.postal_code}
+                />
+              </div>
+            ) : (
+              <MutedText>No address for this interpreter</MutedText>
+            )}
+          </Section>
+        )}
         {/* Languages */}
         <Section title="Languages">
           {Array.isArray(interpreterRecord.languages) &&
@@ -263,58 +275,60 @@ export default function InterpreterDetails() {
             <MutedText>No performance data found.</MutedText>
           )}
         </Section>
-        {/* Calls */}
-        <Section title={`Calls (${numberOfCalls})`}>
-          {Array.isArray(interpreterRecord.calls) &&
-          interpreterRecord.calls.length ? (
-            <div className="space-y-3">
-              {interpreterRecord.calls.map((callItem, callIndex) => (
-                <div
-                  key={`${callItem?.call_id || "call"}-${callIndex}`}
-                  className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"
-                >
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="text-sm font-extrabold text-gray-900">
-                      {callItem?.call_id || "-"}{" "}
-                      <span className="font-semibold text-gray-500">
-                        ({callItem?.service_type || "-"})
-                      </span>
+        {/* Calls (the backend sends them to admins only) */}
+        {isAdmin && (
+          <Section title={`Calls (${numberOfCalls})`}>
+            {Array.isArray(interpreterRecord.calls) &&
+            interpreterRecord.calls.length ? (
+              <div className="space-y-3">
+                {interpreterRecord.calls.map((callItem, callIndex) => (
+                  <div
+                    key={`${callItem?.call_id || "call"}-${callIndex}`}
+                    className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm"
+                  >
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="text-sm font-extrabold text-gray-900">
+                        {callItem?.call_id || "-"}{" "}
+                        <span className="font-semibold text-gray-500">
+                          ({callItem?.service_type || "-"})
+                        </span>
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        {callItem?.call_date
+                          ? formatDateTime(callItem.call_date)
+                          : "-"}{" "}
+                        • {callItem?.start_time || "-"}
+                      </div>
                     </div>
-                    <div className="text-sm text-gray-600">
-                      {callItem?.call_date
-                        ? formatDateTime(callItem.call_date)
-                        : "-"}{" "}
-                      • {callItem?.start_time || "-"}
+                    <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      <MiniCard label="Client ID" value={callItem?.client_id} />
+                      <MiniCard label="Minutes" value={callItem?.mins} />
+                      <MiniCard label="Pay" value={callItem?.pay} />
+                      <MiniCard label="Billable" value={callItem?.billable} />
+                      <MiniCard label="Dropped" value={callItem?.dropped} />
+                      <MiniCard
+                        label="Rating"
+                        value={callItem?.call_rating_by_client}
+                      />
                     </div>
-                  </div>
-                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    <MiniCard label="Client ID" value={callItem?.client_id} />
-                    <MiniCard label="Minutes" value={callItem?.mins} />
-                    <MiniCard label="Pay" value={callItem?.pay} />
-                    <MiniCard label="Billable" value={callItem?.billable} />
-                    <MiniCard label="Dropped" value={callItem?.dropped} />
-                    <MiniCard
-                      label="Rating"
-                      value={callItem?.call_rating_by_client}
-                    />
-                  </div>
-                  <div className="mt-3 text-sm text-gray-700">
-                    <span className="font-semibold">Status:</span>{" "}
-                    {callItem?.status || "-"}
-                  </div>
-                  {callItem?.client_feedback ? (
-                    <div className="mt-2 text-sm text-gray-700">
-                      <span className="font-semibold">Client feedback:</span>{" "}
-                      {callItem.client_feedback}
+                    <div className="mt-3 text-sm text-gray-700">
+                      <span className="font-semibold">Status:</span>{" "}
+                      {callItem?.status || "-"}
                     </div>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <MutedText>No calls found.</MutedText>
-          )}
-        </Section>
+                    {callItem?.client_feedback ? (
+                      <div className="mt-2 text-sm text-gray-700">
+                        <span className="font-semibold">Client feedback:</span>{" "}
+                        {callItem.client_feedback}
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <MutedText>No calls found.</MutedText>
+            )}
+          </Section>
+        )}
       </div>
     </div>
   );

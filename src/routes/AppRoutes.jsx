@@ -70,11 +70,11 @@ export default function AppRoutes() {
         {/* Interpreters */}
         <Route path="interpreters" element={<Interpreters />}>
           <Route index element={<InterpreterTable />} />
-          {/* Protect Add, Details, and Edit routes */}
+          {/* Details needs a login; Add and Edit need an admin */}
           <Route
             path="add"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute adminOnly>
                 <AddInterpreterForm />
               </ProtectedRoute>
             }
@@ -90,7 +90,7 @@ export default function AppRoutes() {
           <Route
             path="/admin/interpreters/:id/edit"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute adminOnly>
                 <EditInterpreter />
               </ProtectedRoute>
             }

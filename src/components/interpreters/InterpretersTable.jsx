@@ -27,7 +27,7 @@ function getNativeTargets(languages) {
 export default function InterpreterTable() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { token } = useAuthContext();
+  const { token, isAdmin } = useAuthContext();
 
   // Fetch interpreters from the API
   const {
@@ -69,29 +69,31 @@ export default function InterpreterTable() {
         maxWidth: 1100,
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "flex-end",
-          marginBottom: "1rem",
-        }}
-      >
-        <button
+      {isAdmin && (
+        <div
           style={{
-            padding: "0.4rem 1.2rem",
-            background: "#1976d2",
-            color: "#fff",
-            border: "none",
-            borderRadius: 4,
-            fontWeight: "bold",
-            fontSize: 15,
-            cursor: "pointer",
+            display: "flex",
+            justifyContent: "flex-end",
+            marginBottom: "1rem",
           }}
-          onClick={() => navigate("/admin/interpreters/add")}
         >
-          + Add Interpreter
-        </button>
-      </div>
+          <button
+            style={{
+              padding: "0.4rem 1.2rem",
+              background: "#1976d2",
+              color: "#fff",
+              border: "none",
+              borderRadius: 4,
+              fontWeight: "bold",
+              fontSize: 15,
+              cursor: "pointer",
+            }}
+            onClick={() => navigate("/admin/interpreters/add")}
+          >
+            + Add Interpreter
+          </button>
+        </div>
+      )}
 
       {deleteMutation.isError && (
         <div style={{ marginBottom: 12, color: "#b42318", fontWeight: 700 }}>
@@ -110,7 +112,9 @@ export default function InterpreterTable() {
             <th style={{ textAlign: "left", padding: "12px 8px" }}>
               Last Name
             </th>
-            <th style={{ textAlign: "left", padding: "12px 8px" }}>Email</th>
+            {isAdmin && (
+              <th style={{ textAlign: "left", padding: "12px 8px" }}>Email</th>
+            )}
             <th style={{ textAlign: "left", padding: "12px 8px" }}>Native</th>
             <th style={{ textAlign: "left", padding: "12px 8px" }}>Target</th>
             <th style={{ textAlign: "center", padding: "12px 8px" }}>
@@ -149,14 +153,16 @@ export default function InterpreterTable() {
                 >
                   {i.last_name || i.lastName}
                 </td>
-                <td
-                  style={{
-                    padding: "10px 8px",
-                    borderBottom: "1px solid #eee",
-                  }}
-                >
-                  {i.email}
-                </td>
+                {isAdmin && (
+                  <td
+                    style={{
+                      padding: "10px 8px",
+                      borderBottom: "1px solid #eee",
+                    }}
+                  >
+                    {i.email}
+                  </td>
+                )}
                 <td
                   style={{
                     padding: "10px 8px",
@@ -203,46 +209,50 @@ export default function InterpreterTable() {
                       <FontAwesomeIcon icon={faCircleInfo} />
                     </button>
 
-                    <button
-                      style={{
-                        padding: "4px 8px",
-                        background: "#1976d2",
-                        color: "#fff",
-                        border: "none",
-                        borderRadius: 4,
-                        cursor: "pointer",
-                      }}
-                      title="Edit"
-                      onClick={() =>
-                        navigate(`/admin/interpreters/${i._id}/edit`)
-                      }
-                    >
-                      <FontAwesomeIcon icon={faPenToSquare} />
-                    </button>
+                    {isAdmin && (
+                      <>
+                        <button
+                          style={{
+                            padding: "4px 8px",
+                            background: "#1976d2",
+                            color: "#fff",
+                            border: "none",
+                            borderRadius: 4,
+                            cursor: "pointer",
+                          }}
+                          title="Edit"
+                          onClick={() =>
+                            navigate(`/admin/interpreters/${i._id}/edit`)
+                          }
+                        >
+                          <FontAwesomeIcon icon={faPenToSquare} />
+                        </button>
 
-                    <button
-                      style={{
-                        padding: "4px 8px",
-                        background: isDeleting ? "#999" : "#d32f2f",
-                        color: "#fff",
-                        border: "none",
-                        borderRadius: 4,
-                        cursor: isDeleting ? "not-allowed" : "pointer",
-                      }}
-                      title="Delete"
-                      disabled={isDeleting}
-                      onClick={() => {
-                        if (
-                          window.confirm(
-                            "Are you sure you want to delete this interpreter?",
-                          )
-                        ) {
-                          deleteMutation.mutate(i._id);
-                        }
-                      }}
-                    >
-                      <FontAwesomeIcon icon={faTrash} />
-                    </button>
+                        <button
+                          style={{
+                            padding: "4px 8px",
+                            background: isDeleting ? "#999" : "#d32f2f",
+                            color: "#fff",
+                            border: "none",
+                            borderRadius: 4,
+                            cursor: isDeleting ? "not-allowed" : "pointer",
+                          }}
+                          title="Delete"
+                          disabled={isDeleting}
+                          onClick={() => {
+                            if (
+                              window.confirm(
+                                "Are you sure you want to delete this interpreter?",
+                              )
+                            ) {
+                              deleteMutation.mutate(i._id);
+                            }
+                          }}
+                        >
+                          <FontAwesomeIcon icon={faTrash} />
+                        </button>
+                      </>
+                    )}
                   </div>
                 </td>
               </tr>
@@ -251,7 +261,7 @@ export default function InterpreterTable() {
 
           {!interpreters.length && (
             <tr>
-              <td colSpan={6} style={{ padding: "16px", color: "#666" }}>
+              <td colSpan={isAdmin ? 6 : 5} style={{ padding: "16px", color: "#666" }}>
                 No interpreters found.
               </td>
             </tr>
