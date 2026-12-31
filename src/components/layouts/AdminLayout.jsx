@@ -5,10 +5,7 @@ import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 
 const AdminLayout = () => {
-  // Start collapsed on phones, to leave room for the content
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(
-    () => window.matchMedia("(max-width: 639px)").matches,
-  );
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   // Toggle sidebar collapse state
   const toggleSidebar = () => {
@@ -16,12 +13,12 @@ const AdminLayout = () => {
   };
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-dvh flex flex-col">
       {/* Full-width Header */}
       <Navbar />
 
-      {/* Sidebar and Content Below */}
-      <div className="flex flex-grow overflow-hidden">
+      {/* Navigation above the content, or beside it on large screens */}
+      <div className="flex min-h-0 flex-grow flex-col lg:flex-row">
         {/* Sidebar */}
         <Sidebar
           isCollapsed={isSidebarCollapsed}
@@ -29,7 +26,7 @@ const AdminLayout = () => {
         />
 
         {/* Main Content */}
-        <div className="min-w-0 flex-grow p-4 overflow-y-auto bg-white">
+        <div className="min-h-0 min-w-0 flex-grow p-4 overflow-y-auto bg-white">
           <Outlet />
         </div>
       </div>

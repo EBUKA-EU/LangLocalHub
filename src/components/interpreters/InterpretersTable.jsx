@@ -4,15 +4,15 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthContext } from "../../context/useAuthContext";
 import { apiFetch } from "../../api/apiClient";
+import { cardTable } from "../layouts/cardTable";
 import {
   faCircleInfo,
   faPenToSquare,
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 
-const cellClass = "px-2 py-2.5";
 const actionClass =
-  "cursor-pointer rounded px-2 py-1 text-white disabled:cursor-not-allowed disabled:bg-gray-400";
+  "flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded px-2 py-1 text-white xl:h-8 xl:min-h-0 xl:flex-none disabled:cursor-not-allowed disabled:bg-gray-400";
 
 // Helper to list native and target languages from an array
 function getNativeTargets(languages) {
@@ -60,13 +60,13 @@ export default function InterpreterTable() {
   if (error) return <p>An error occurred - {error.message}</p>;
 
   return (
-    <div className="mx-auto mt-6 max-w-5xl rounded-lg bg-white p-4 shadow-md sm:p-8">
+    <div className={cardTable.wrapper}>
       {isAdmin && (
         <div className="mb-4 flex justify-end">
           <button
             type="button"
             onClick={() => navigate("/admin/interpreters/add")}
-            className="cursor-pointer rounded bg-blue-600 px-5 py-1.5 text-sm font-bold text-white hover:bg-blue-700"
+            className="min-h-11 w-full cursor-pointer rounded bg-blue-600 px-5 py-1.5 text-sm font-bold text-white hover:bg-blue-700 sm:w-auto xl:min-h-0"
           >
             + Add Interpreter
           </button>
@@ -79,101 +79,119 @@ export default function InterpreterTable() {
         </div>
       )}
 
-      {/* Scrolls sideways on narrow screens */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-left">
-          <thead>
-            <tr className="bg-gray-100">
-              <th className="px-2 py-3">First Name</th>
-              <th className="px-2 py-3">Last Name</th>
-              {isAdmin && <th className="px-2 py-3">Email</th>}
-              <th className="px-2 py-3">Native</th>
-              <th className="px-2 py-3">Target</th>
-              <th className="px-2 py-3 text-center">Actions</th>
-            </tr>
-          </thead>
+      <table className={cardTable.table}>
+        <thead className={cardTable.head}>
+          <tr className="bg-gray-100">
+            <th className="px-2 py-3">First Name</th>
+            <th className="px-2 py-3">Last Name</th>
+            {isAdmin && <th className="px-2 py-3">Email</th>}
+            <th className="px-2 py-3">Native</th>
+            <th className="px-2 py-3">Target</th>
+            <th className="px-2 py-3 text-center">Actions</th>
+          </tr>
+        </thead>
 
-          <tbody>
-            {interpreters.map((i) => {
-              const { natives, targets } = getNativeTargets(i.languages);
-              const name = `${i.first_name} ${i.last_name}`;
-              const isDeleting =
-                deleteMutation.isPending && deleteMutation.variables === i._id;
+        <tbody className={cardTable.body}>
+          {interpreters.map((i) => {
+            const { natives, targets } = getNativeTargets(i.languages);
+            const name = `${i.first_name} ${i.last_name}`;
+            const isDeleting =
+              deleteMutation.isPending && deleteMutation.variables === i._id;
 
-              return (
-                <tr
-                  key={i._id}
-                  className={`border-b border-gray-200 odd:bg-gray-50 ${
-                    isDeleting ? "opacity-60" : ""
-                  }`}
-                >
-                  <td className={cellClass}>{i.first_name}</td>
-                  <td className={cellClass}>{i.last_name}</td>
-                  {isAdmin && <td className={cellClass}>{i.email}</td>}
-                  <td className={cellClass}>{natives}</td>
-                  <td className={cellClass}>{targets}</td>
-                  <td className={cellClass}>
-                    <div className="flex justify-center gap-2">
-                      <button
-                        type="button"
-                        title="Details"
-                        aria-label={`Details of ${name}`}
-                        onClick={() => navigate(`/admin/interpreters/${i._id}`)}
-                        className={`${actionClass} bg-gray-500 hover:bg-gray-600`}
-                      >
-                        <FontAwesomeIcon icon={faCircleInfo} />
-                      </button>
-
-                      {isAdmin && (
-                        <>
-                          <button
-                            type="button"
-                            title="Edit"
-                            aria-label={`Edit ${name}`}
-                            onClick={() =>
-                              navigate(`/admin/interpreters/${i._id}/edit`)
-                            }
-                            className={`${actionClass} bg-blue-600 hover:bg-blue-700`}
-                          >
-                            <FontAwesomeIcon icon={faPenToSquare} />
-                          </button>
-
-                          <button
-                            type="button"
-                            title="Delete"
-                            aria-label={`Delete ${name}`}
-                            disabled={isDeleting}
-                            onClick={() => {
-                              if (
-                                window.confirm(
-                                  "Are you sure you want to delete this interpreter?",
-                                )
-                              ) {
-                                deleteMutation.mutate(i._id);
-                              }
-                            }}
-                            className={`${actionClass} bg-red-600 hover:bg-red-700`}
-                          >
-                            <FontAwesomeIcon icon={faTrash} />
-                          </button>
-                        </>
-                      )}
-                    </div>
+            return (
+              <tr
+                key={i._id}
+                className={`${cardTable.row} ${
+                  isDeleting ? "opacity-60" : ""
+                }`}
+              >
+                <td className={cardTable.cell}>
+                  <span className={cardTable.label}>First name: </span>
+                  <span>{i.first_name}</span>
+                </td>
+                <td className={cardTable.cell}>
+                  <span className={cardTable.label}>Last name: </span>
+                  <span>{i.last_name}</span>
+                </td>
+                {isAdmin && (
+                  <td className={cardTable.cell}>
+                    <span className={cardTable.label}>Email: </span>
+                    <span>{i.email}</span>
                   </td>
-                </tr>
-              );
-            })}
+                )}
+                <td className={cardTable.cell}>
+                  <span className={cardTable.label}>Native: </span>
+                  <span>{natives}</span>
+                </td>
+                <td className={cardTable.cell}>
+                  <span className={cardTable.label}>Target: </span>
+                  <span>{targets}</span>
+                </td>
+                {/* mt-auto lines the buttons up across neighbouring cards */}
+                <td className={`mt-auto pt-3 ${cardTable.cell}`}>
+                  <div className="flex justify-center gap-2">
+                    <button
+                      type="button"
+                      title="Details"
+                      aria-label={`Details of ${name}`}
+                      onClick={() => navigate(`/admin/interpreters/${i._id}`)}
+                      className={`${actionClass} bg-gray-500 hover:bg-gray-600`}
+                    >
+                      <FontAwesomeIcon icon={faCircleInfo} />
+                      <span className="text-sm xl:hidden">Details</span>
+                    </button>
 
-            {!interpreters.length && (
-              <tr>
-                <td colSpan={isAdmin ? 6 : 5} className="p-4 text-gray-600">
-                  No interpreters found.
+                    {isAdmin && (
+                      <>
+                        <button
+                          type="button"
+                          title="Edit"
+                          aria-label={`Edit ${name}`}
+                          onClick={() =>
+                            navigate(`/admin/interpreters/${i._id}/edit`)
+                          }
+                          className={`${actionClass} bg-blue-600 hover:bg-blue-700`}
+                        >
+                          <FontAwesomeIcon icon={faPenToSquare} />
+                          <span className="text-sm xl:hidden">Edit</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          title="Delete"
+                          aria-label={`Delete ${name}`}
+                          disabled={isDeleting}
+                          onClick={() => {
+                            if (
+                              window.confirm(
+                                "Are you sure you want to delete this interpreter?",
+                              )
+                            ) {
+                              deleteMutation.mutate(i._id);
+                            }
+                          }}
+                          className={`${actionClass} bg-red-600 hover:bg-red-700`}
+                        >
+                          <FontAwesomeIcon icon={faTrash} />
+                          <span className="text-sm xl:hidden">Delete</span>
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </td>
               </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+            );
+          })}
+
+          {!interpreters.length && (
+            <tr>
+              <td colSpan={isAdmin ? 6 : 5} className="p-4 text-gray-600">
+                No interpreters found.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
     </div>
   );
 }

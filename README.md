@@ -37,7 +37,7 @@ The people in these screenshots are made up.
 
 - **Sessions:** a login survives a page refresh and ends when the tab closes. If it expires, the app returns to the login page and explains why.
 - **Forms:** adding and editing share one form, with a message next to each field that needs fixing.
-- **Small screens:** the sidebar starts collapsed on phones, and wide tables scroll sideways.
+- **Small screens:** on phones and tablets, the sidebar becomes tabs and table rows become cards.
 
 ## Technologies
 

@@ -1,7 +1,8 @@
 import { useId } from "react";
 
+// 16px text on small screens: iPhones zoom in on fields with smaller text
 const inputClass =
-  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20";
+  "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder:text-gray-400 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 lg:text-sm";
 
 // Labelled form field. The label and error message are linked to the input, so
 // screen readers announce them. Use `as` for a "select" or "textarea".

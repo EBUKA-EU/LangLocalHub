@@ -35,7 +35,7 @@ const Navbar = () => {
                 type="button"
                 aria-label={`Account menu for ${user?.name || "User"}`}
                 aria-expanded={isDropdownOpen}
-                className="flex items-center space-x-2"
+                className="flex min-h-11 cursor-pointer items-center space-x-2 px-2 lg:min-h-0 lg:px-0"
                 onClick={toggleDropdown}
               >
                 <FontAwesomeIcon icon={faUser} />
@@ -46,13 +46,13 @@ const Navbar = () => {
               </button>
 
               {isDropdownOpen && (
-                <div className="absolute right-0 mt-4 w-48 bg-white shadow-md rounded-md z-10">
+                <div className="absolute right-0 mt-2 w-48 bg-white shadow-md rounded-md z-10">
                   <ul className="py-2">
                     <li>
                       <button
                         type="button"
                         onClick={() => logout()}
-                        className="w-full px-4 py-2 text-left hover:bg-gray-100 cursor-pointer"
+                        className="w-full px-4 py-2.5 text-left hover:bg-gray-100 cursor-pointer"
                       >
                         Logout
                       </button>

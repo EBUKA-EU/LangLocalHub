@@ -10,7 +10,7 @@ import {
 } from "./interpreterFormData";
 
 const buttonClass =
-  "inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-blue-600/30 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-11 items-center justify-center rounded-lg lg:min-h-0 px-3 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-blue-600/30 disabled:cursor-not-allowed disabled:opacity-60";
 const primaryButton = `${buttonClass} bg-blue-600 text-white hover:bg-blue-700`;
 const secondaryButton = `${buttonClass} border border-gray-300 bg-white text-gray-700 hover:bg-gray-50`;
 const removeButton = `${buttonClass} border border-gray-300 bg-white text-gray-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200`;
@@ -121,8 +121,8 @@ export default function InterpreterForm({
   );
 
   return (
-    <div className="mx-auto max-w-5xl p-4 sm:p-6">
-      <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-gray-200">
+    <div className="mx-auto mt-4 max-w-5xl lg:mt-0 lg:p-6">
+      <div className="rounded-2xl bg-white p-4 sm:p-8 shadow-sm ring-1 ring-gray-200">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h2 className="text-2xl font-semibold text-gray-900">{title}</h2>

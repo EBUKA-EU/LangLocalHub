@@ -35,7 +35,7 @@ export default function InterpreterDetails() {
   // Handle missing token
   if (!token) {
     return (
-      <div className="mx-auto max-w-5xl p-4 sm:p-6">
+      <div className="mx-auto mt-4 max-w-5xl lg:mt-0 lg:p-6">
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
           <p className="text-sm text-gray-700">
             Please login again (token missing).
@@ -48,7 +48,7 @@ export default function InterpreterDetails() {
   // Handle loading state
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-5xl p-4 sm:p-6">
+      <div className="mx-auto mt-4 max-w-5xl lg:mt-0 lg:p-6">
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
           <p className="text-sm text-gray-700">
             Loading interpreter details...
@@ -61,7 +61,7 @@ export default function InterpreterDetails() {
   // Handle error state
   if (error) {
     return (
-      <div className="mx-auto max-w-5xl p-4 sm:p-6">
+      <div className="mx-auto mt-4 max-w-5xl lg:mt-0 lg:p-6">
         <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-700">
           Error loading interpreter details: {error.message}
         </div>
@@ -72,7 +72,7 @@ export default function InterpreterDetails() {
   // Handle missing data
   if (!interpreterRecord) {
     return (
-      <div className="mx-auto max-w-5xl p-4 sm:p-6">
+      <div className="mx-auto mt-4 max-w-5xl lg:mt-0 lg:p-6">
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
           <p className="text-sm text-gray-700">No interpreter data found.</p>
         </div>
@@ -103,8 +103,8 @@ export default function InterpreterDetails() {
 
   
   return (
-    <div className="mx-auto max-w-5xl p-4 sm:p-6">
-      <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-gray-200">
+    <div className="mx-auto mt-4 max-w-5xl lg:mt-0 lg:p-6">
+      <div className="rounded-2xl bg-white p-4 sm:p-8 shadow-sm ring-1 ring-gray-200">
         {/* Header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
@@ -121,7 +121,7 @@ export default function InterpreterDetails() {
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+              className="inline-flex items-center min-h-11 justify-center rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600/30 lg:min-h-0"
             >
               Back
             </button>
@@ -131,7 +131,7 @@ export default function InterpreterDetails() {
                 onClick={() =>
                   navigate(`/admin/interpreters/${interpreterRecord._id}/edit`)
                 }
-                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+                className="inline-flex items-center min-h-11 justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30 lg:min-h-0"
               >
                 Edit
               </button>
@@ -141,7 +141,7 @@ export default function InterpreterDetails() {
         {/* Top summary */}
         <div className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
+            <div className="min-w-0 wrap-anywhere">
               <div className="text-lg font-bold text-gray-900">
                 {firstName} {lastName}
               </div>
@@ -186,7 +186,7 @@ export default function InterpreterDetails() {
         {isAdmin && (
           <Section title="Address">
             {interpreterRecord.address ? (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-3">
                 <InfoCard
                   label="Country"
                   value={interpreterRecord.address.country}
@@ -261,7 +261,7 @@ export default function InterpreterDetails() {
         {/* Performance */}
         <Section title="Performance">
           {interpreterRecord.performance ? (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3">
               <InfoCard
                 label="Professionalism"
                 value={interpreterRecord.performance.professionalism}
@@ -349,7 +349,9 @@ function InfoCard({ label, value }) {
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-4">
       <div className="text-xs font-extrabold text-gray-500">{label}</div>
-      <div className="mt-1 text-sm font-bold text-gray-900">{value ?? "-"}</div>
+      <div className="mt-1 text-sm font-bold text-gray-900 wrap-anywhere">
+        {value ?? "-"}
+      </div>
     </div>
   );
 }
@@ -359,7 +361,7 @@ function MiniCard({ label, value }) {
   return (
     <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
       <div className="text-[11px] font-extrabold text-gray-500">{label}</div>
-      <div className="mt-1 text-sm font-extrabold text-gray-900">
+      <div className="mt-1 text-sm font-extrabold text-gray-900 wrap-anywhere">
         {value ?? "-"}
       </div>
     </div>
