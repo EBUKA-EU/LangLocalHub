@@ -6,7 +6,7 @@ A React dashboard for managing language interpreters: their profiles, languages,
 
 **[Live site](https://langlocalhub.netlify.app)** · **[Backend code](https://github.com/EBUKA-EU/nestjs-backend-api)** · **[Live API](https://nestjs-backend-api-wotz.onrender.com)**
 
-The first load may be slow if the API server has been idle. You can browse the list without an account, or register to open full public profiles.
+The API runs on a free server that sleeps when idle, so the first load can take up to a minute. The site shows a message while it wakes up. You can browse the list without an account, or register to open full public profiles.
 
 ![The interpreter list as an admin sees it, with buttons to add, view, edit and delete](docs/screenshots/interpreters.png)
 
@@ -37,6 +37,7 @@ The people in these screenshots are made up.
 
 - **Sessions:** a login survives a page refresh and ends when the tab closes. If it expires, the app returns to the login page and explains why.
 - **Forms:** adding and editing share one form, with a message next to each field that needs fixing.
+- **Slow starts:** the homepage, login and registration pages wake the API early, and a message explains any request that takes longer than three seconds.
 - **Small screens:** on phones and tablets, the sidebar becomes tabs and table rows become cards.
 
 ## Technologies

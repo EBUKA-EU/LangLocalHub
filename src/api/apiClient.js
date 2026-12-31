@@ -1,3 +1,5 @@
+import { trackRequest } from "./slowRequests";
+
 // Backend address: set VITE_API_URL to use another one, such as a local backend
 const apiURL = (
   import.meta.env.VITE_API_URL || "https://nestjs-backend-api-wotz.onrender.com"
@@ -22,8 +24,15 @@ async function getErrorMessage(res) {
   return `Request failed (${res.status})`;
 }
 
+// Start the server early, while the visitor is still reading. The reply is not
+// used, and a failure does not matter because the next request tries again.
+export function wakeServer() {
+  fetch(apiURL, { mode: "no-cors" }).catch(() => {});
+}
+
 // Send a request to the backend and return its JSON response
 export async function apiFetch(path, { token, method = "GET", body } = {}) {
+  const endTracking = trackRequest();
   let res;
   try {
     res = await fetch(`${apiURL}${path}`, {
@@ -38,6 +47,8 @@ export async function apiFetch(path, { token, method = "GET", body } = {}) {
   } catch {
     // fetch only throws when no response arrives
     throw new Error("Could not reach the server. Please try again.");
+  } finally {
+    endTracking();
   }
 
   // A 401 without a token is only a failed login, not an expired session

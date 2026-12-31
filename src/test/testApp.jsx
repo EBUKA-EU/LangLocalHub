@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
 import { AuthProvider } from "../context/AuthContext";
+import WakingNotice from "../components/layouts/WakingNotice";
 import AppRoutes from "../routes/AppRoutes";
 
 export const publicRecord = {
@@ -53,6 +54,9 @@ export const reply = (status, body) =>
 export function fakeBackend(routes) {
   const requests = [];
   vi.stubGlobal("fetch", async (url, { method, headers, body }) => {
+    // Only wakeServer() sends no method; it is not part of what tests check
+    if (!method) return reply(200);
+
     const request = {
       route: `${method} ${new URL(url).pathname}`,
       token: headers.Authorization?.replace("Bearer ", ""),
@@ -88,6 +92,7 @@ export function openApp(path, { role } = {}) {
       <MemoryRouter initialEntries={[path]}>
         <AuthProvider>
           <AppRoutes />
+          <WakingNotice />
         </AuthProvider>
       </MemoryRouter>,
     ),
