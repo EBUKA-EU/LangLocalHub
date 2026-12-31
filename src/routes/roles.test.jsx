@@ -71,18 +71,23 @@ describe("addresses opened directly", () => {
     "/admin/interpreters/add",
     "/admin/interpreters/a1/edit",
     "/admin/interpreters/a1",
+    "/admin/users",
   ])("sends visitors from %s to the login page", async (path) => {
     openApp(path);
 
     expect(await screen.findByRole("heading", { name: "Login" })).toBeTruthy();
   });
 
-  it.each(["/admin/interpreters/add", "/admin/interpreters/a1/edit"])(
+  it.each([
+    "/admin/interpreters/add",
+    "/admin/interpreters/a1/edit",
+    "/admin/users",
+  ])(
     "sends ordinary users from %s to the list",
     async (path) => {
       openApp(path, { role: "user" });
 
-      expect(await screen.findByRole("table")).toBeTruthy();
+      expect(await screen.findByText("Ana")).toBeTruthy();
       expect(screen.queryByLabelText("First Name")).toBeNull();
     },
   );

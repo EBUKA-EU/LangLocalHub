@@ -1,16 +1,23 @@
 import SidebarItem from "./SidebarItem";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useAuthContext } from "../../context/useAuthContext";
 import {
   faUsers,
+  faUserShield,
   faArrowLeft,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
 
 // Sidebar navigation for the admin dashboard
 const Sidebar = ({ isCollapsed, toggleSidebar }) => {
+  const { isAdmin } = useAuthContext();
+
   // List of sidebar navigation items
   const sidebarItems = [
     { href: "/admin/interpreters", label: "Interpreters", icon: faUsers },
+    ...(isAdmin
+      ? [{ href: "/admin/users", label: "Users", icon: faUserShield }]
+      : []),
   ];
 
   return (

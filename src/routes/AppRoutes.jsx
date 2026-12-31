@@ -7,6 +7,7 @@ import Homepage from "../pages/Homepage";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 
+import Users from "../pages/Users";
 import Interpreters from "../pages/Interpreters";
 import InterpreterTable from "../components/interpreters/InterpretersTable";
 import AddInterpreterForm from "../components/interpreters/AddInterpreterForm";
@@ -58,6 +59,16 @@ export default function AppRoutes() {
             }
           />
         </Route>
+
+        {/* Users */}
+        <Route
+          path="users"
+          element={
+            <ProtectedRoute adminOnly>
+              <Users />
+            </ProtectedRoute>
+          }
+        />
       </Route>
 
       {/* FALLBACK */}

@@ -78,7 +78,7 @@ export function openApp(path, { role } = {}) {
       JSON.stringify({
         token: `${role}-token`,
         role,
-        user: { name: "Test Person" },
+        user: { name: "Test Person", email: "test@example.com" },
       }),
     );
   }
