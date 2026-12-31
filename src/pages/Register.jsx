@@ -164,6 +164,7 @@
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { apiFetch } from "../api/apiClient";
+import TextField from "../components/forms/TextField";
 import { useNavigate, Link } from "react-router-dom";
 
 export default function Register() {
@@ -206,106 +207,56 @@ export default function Register() {
         )}
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">
-          {/* First + Last Name */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-slate-700">
-                First Name
-              </label>
-              <input
-                type="text"
-                placeholder="John"
-                className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-400"
-                {...register("firstName", { required: "First name required" })}
-              />
-              {errors.firstName && (
-                <p className="mt-2 text-xs text-red-600">
-                  {errors.firstName.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-slate-700">
-                Last Name
-              </label>
-              <input
-                type="text"
-                placeholder="Doe"
-                className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-400"
-                {...register("lastName", { required: "Last name required" })}
-              />
-              {errors.lastName && (
-                <p className="mt-2 text-xs text-red-600">
-                  {errors.lastName.message}
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Email */}
-          <div>
-            <label className="block text-sm font-medium text-slate-700">
-              Email
-            </label>
-            <input
-              type="email"
-              placeholder="you@example.com"
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-400"
-              {...register("email", {
-                required: "Email required",
-                pattern: {
-                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                  message: "Invalid email format",
-                },
-              })}
+            <TextField
+              label="First Name"
+              autoComplete="given-name"
+              placeholder="John"
+              error={errors.firstName?.message}
+              {...register("firstName", { required: "First name required" })}
             />
-            {errors.email && (
-              <p className="mt-2 text-xs text-red-600">
-                {errors.email.message}
-              </p>
-            )}
-          </div>
-
-          {/* Password */}
-          <div>
-            <label className="block text-sm font-medium text-slate-700">
-              Password
-            </label>
-            <input
-              type="password"
-              placeholder="••••••••"
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-400"
-              {...register("password", { required: "Password required" })}
+            <TextField
+              label="Last Name"
+              autoComplete="family-name"
+              placeholder="Doe"
+              error={errors.lastName?.message}
+              {...register("lastName", { required: "Last name required" })}
             />
-            {errors.password && (
-              <p className="mt-2 text-xs text-red-600">
-                {errors.password.message}
-              </p>
-            )}
           </div>
-
-          {/* Confirm Password */}
-          <div>
-            <label className="block text-sm font-medium text-slate-700">
-              Confirm Password
-            </label>
-            <input
-              type="password"
-              placeholder="••••••••"
-              className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-slate-900/20 focus:border-slate-400"
-              {...register("confirmPassword", {
-                required: "Confirm password required",
-                validate: (value) =>
-                  value === password || "Passwords do not match",
-              })}
-            />
-            {errors.confirmPassword && (
-              <p className="mt-2 text-xs text-red-600">
-                {errors.confirmPassword.message}
-              </p>
-            )}
-          </div>
+          <TextField
+            label="Email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            error={errors.email?.message}
+            {...register("email", {
+              required: "Email required",
+              pattern: {
+                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                message: "Invalid email format",
+              },
+            })}
+          />
+          <TextField
+            label="Password"
+            type="password"
+            autoComplete="new-password"
+            placeholder="••••••••"
+            error={errors.password?.message}
+            {...register("password", { required: "Password required" })}
+          />
+          <TextField
+            label="Confirm Password"
+            type="password"
+            autoComplete="new-password"
+            placeholder="••••••••"
+            error={errors.confirmPassword?.message}
+            {...register("confirmPassword", {
+              required: "Confirm password required",
+              validate: (value) =>
+                value === password || "Passwords do not match",
+            })}
+          />
 
           <button
             type="submit"
