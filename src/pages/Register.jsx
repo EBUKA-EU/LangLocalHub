@@ -163,7 +163,6 @@
 
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
-import { useAuthContext } from "../context/AuthContext";
 import { apiFetch } from "../api/apiClient";
 import { useNavigate, Link } from "react-router-dom";
 
@@ -175,7 +174,6 @@ export default function Register() {
     formState: { errors },
   } = useForm();
 
-  const { setToken } = useAuthContext();
   const navigate = useNavigate();
 
   const password = watch("password");

@@ -101,18 +101,14 @@ export default function Login() {
     formState: { errors },
   } = useForm();
 
-  const { setToken, setUser } = useAuthContext();
+  const { login, sessionExpired } = useAuthContext();
   const navigate = useNavigate();
 
   const loginMutation = useMutation({
     mutationFn: (payload) =>
       apiFetch("/login", { method: "POST", body: payload }),
     onSuccess: (data) => {
-      const token = data.token;
-      const user = data.user;
-      setToken(token);
-      setUser(user);
-
+      login(data);
       navigate("/admin/home", { replace: true });
     },
   });
@@ -126,6 +122,12 @@ export default function Login() {
         <p className="mt-1 text-sm text-slate-600">
           Sign in to manage interpreters and clients.
         </p>
+
+        {sessionExpired && !loginMutation.isError && (
+          <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+            Your session has expired. Please log in again.
+          </div>
+        )}
 
         {loginMutation.isError && (
           <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">

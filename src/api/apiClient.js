@@ -3,6 +3,13 @@ const apiURL = (
   import.meta.env.VITE_API_URL || "https://nestjs-backend-api-wotz.onrender.com"
 ).replace(/\/+$/, "");
 
+// Called with the rejected token when the backend no longer accepts a login
+let onSessionExpired = null;
+
+export function setSessionExpiredHandler(handler) {
+  onSessionExpired = handler;
+}
+
 // Read the backend's error message; validation errors arrive as a list
 async function getErrorMessage(res) {
   try {
@@ -32,6 +39,9 @@ export async function apiFetch(path, { token, method = "GET", body } = {}) {
     // fetch only throws when no response arrives
     throw new Error("Could not reach the server. Please try again.");
   }
+
+  // A 401 without a token is only a failed login, not an expired session
+  if (res.status === 401 && token) onSessionExpired?.(token);
 
   if (!res.ok) throw new Error(await getErrorMessage(res));
 

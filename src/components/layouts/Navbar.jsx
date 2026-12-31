@@ -12,7 +12,7 @@ const Navbar = () => {
     useState(false);
 
   // Get authentication state and user info from context
-  const { isAuthenticated, user } = useAuthContext();
+  const { isAuthenticated, user, logout } = useAuthContext();
 
   // Toggle user dropdown
   const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
@@ -80,8 +80,14 @@ const Navbar = () => {
                     <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
                       Settings
                     </li>
-                    <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer">
-                      Logout
+                    <li>
+                      <button
+                        type="button"
+                        onClick={() => logout()}
+                        className="w-full px-4 py-2 text-left hover:bg-gray-100 cursor-pointer"
+                      >
+                        Logout
+                      </button>
                     </li>
                   </ul>
                 </div>
