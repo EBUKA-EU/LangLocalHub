@@ -2863,58 +2863,5 @@
       ]
     }
   ],
-  "users": [
-    {
-      "email": "ebuka@example.com",
-      "password": "$2a$10$.I/mOF0aa4f73arRaj10FOHksMDn6LfS0wMhrVojazoqz9jPlrM8G",
-      "id": 1
-    },
-    {
-      "email": "ebuka2@example.com",
-      "password": "$2a$10$lJ1qXRXlfQKFrZxqSMxYPOzRL.SjaBQuocctrAUZPzcGhgPkNXmIy",
-      "firstName": "Ebuka",
-      "lastName": "Emmanuel",
-      "id": 2
-    },
-    {
-      "email": "ugwuc999@gmail.com",
-      "password": "$2a$10$/ncQfdPzlh6dWvFgxg4IveG3mMfIXmci.AV23eALlM1Kto05URn3u",
-      "firstName": "Ebuka",
-      "lastName": "Ugwu",
-      "id": 3
-    },
-    {
-      "email": "ebuka12@example.com",
-      "password": "$2a$10$SlVzmGa/PdwSELBSO6r5WuoexnlkAh2FUAhnOTsAJJDh4VvM0Dahu",
-      "id": 4
-    },
-    {
-      "email": "chukwuebuka999@gmail.com",
-      "password": "$2a$10$ju4bHZsJ06B46jglz2YHuetfJLLrBnJlPZkSYPvnN.hJ1tR63LfQC",
-      "firstName": "Ebuka",
-      "lastName": "Ugwu",
-      "id": 5
-    },
-    {
-      "email": "ugwucu@outlook.com",
-      "password": "$2a$10$NpNPi55fgU9V1jo8NmZBKuexALyu.KRazGmUNhJclfOES1xnpigMq",
-      "firstName": "hello",
-      "lastName": "Ugwu",
-      "id": 6
-    },
-    {
-      "email": "ugwucue@outlook.com",
-      "password": "$2a$10$DvlVLYG/wrjr1ccD7DHtweg/VaGr2DSv0E4VoSBIaXyzSYg/ICX2G",
-      "firstName": "Ebuka",
-      "lastName": "Ugwu",
-      "id": 7
-    },
-    {
-      "email": "eu@uee.com",
-      "password": "$2a$10$5ktJcJOXTeDOt5G3zjyZfuEBBsDdEs8ST/4czn4Pnkn.Za6AflnIK",
-      "firstName": "emma",
-      "lastName": "u",
-      "id": 8
-    }
-  ]
+  "users": []
 }
