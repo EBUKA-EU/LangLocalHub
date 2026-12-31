@@ -1,32 +1,41 @@
-// Base URL for the backend API
-const apiURL = "https://nestjs-backend-api-wotz.onrender.com";
+// Backend address: set VITE_API_URL to use another one, such as a local backend
+const apiURL = (
+  import.meta.env.VITE_API_URL || "https://nestjs-backend-api-wotz.onrender.com"
+).replace(/\/+$/, "");
 
-// Generic API fetch function for making HTTP requests
-export async function apiFetch(path, { token, method = "GET", body } = {}) {
-  // Make a fetch request to the API
-  const res = await fetch(`${apiURL}${path}`, {
-    method,
-    headers: {
-      "Content-Type": "application/json",
-      // Add Authorization header if a token is provided
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    // Stringify the body if present
-    body: body ? JSON.stringify(body) : undefined,
-  });
-
-  // Handle non-OK responses
-  if (!res.ok) {
-    let message = "Request failed";
-    try {
-      const data = await res.json();
-      message = data?.message || message;
-    } catch {}
-    throw new Error(message);
+// Read the backend's error message; validation errors arrive as a list
+async function getErrorMessage(res) {
+  try {
+    const { message } = await res.json();
+    if (Array.isArray(message)) return message.join(". ");
+    if (message) return message;
+  } catch {
+    // The response was not JSON, so use the general message below
   }
+  return `Request failed (${res.status})`;
+}
+
+// Send a request to the backend and return its JSON response
+export async function apiFetch(path, { token, method = "GET", body } = {}) {
+  let res;
+  try {
+    res = await fetch(`${apiURL}${path}`, {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        // Add Authorization header if a token is provided
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    // fetch only throws when no response arrives
+    throw new Error("Could not reach the server. Please try again.");
+  }
+
+  if (!res.ok) throw new Error(await getErrorMessage(res));
 
   // For DELETE requests that return no content
   if (res.status === 204) return null;
-  // Return the parsed JSON response
   return res.json();
 }

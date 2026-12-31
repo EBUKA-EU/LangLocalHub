@@ -164,9 +164,8 @@
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { useAuthContext } from "../context/AuthContext";
+import { apiFetch } from "../api/apiClient";
 import { useNavigate, Link } from "react-router-dom";
-
-const apiURL = "https://nestjs-backend-api-wotz.onrender.com";
 
 export default function Register() {
   const {
@@ -182,24 +181,8 @@ export default function Register() {
   const password = watch("password");
 
   const registerMutation = useMutation({
-    mutationFn: async (payload) => {
-      const response = await fetch(`${apiURL}/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        let msg = "Registration failed";
-        try {
-          const data = await response.json();
-          msg = data?.message || msg;
-        } catch (e) {}
-        throw new Error(msg);
-      }
-
-      return response.json();
-    },
+    mutationFn: (payload) =>
+      apiFetch("/register", { method: "POST", body: payload }),
     onSuccess: () => {
       navigate("/login", { replace: true });
     },

@@ -90,10 +90,9 @@
 
 import { useForm } from "react-hook-form";
 import { useAuthContext } from "../context/AuthContext";
+import { apiFetch } from "../api/apiClient";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate, Link } from "react-router-dom";
-
-const apiURL = "https://nestjs-backend-api-wotz.onrender.com";
 
 export default function Login() {
   const {
@@ -106,24 +105,8 @@ export default function Login() {
   const navigate = useNavigate();
 
   const loginMutation = useMutation({
-    mutationFn: async (payload) => {
-      const response = await fetch(`${apiURL}/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        let msg = "Login failed";
-        try {
-          const data = await response.json();
-          msg = data?.message || msg;
-        } catch (e) {}
-        throw new Error(msg);
-      }
-
-      return response.json();
-    },
+    mutationFn: (payload) =>
+      apiFetch("/login", { method: "POST", body: payload }),
     onSuccess: (data) => {
       const token = data.token;
       const user = data.user;

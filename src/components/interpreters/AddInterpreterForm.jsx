@@ -3,9 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm, useFieldArray } from "react-hook-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuthContext } from "../../context/AuthContext";
-
-// Base URL for the backend API
-const apiURL = "https://nestjs-backend-api-wotz.onrender.com";
+import { apiFetch } from "../../api/apiClient";
 
 // Main form component for adding a new interpreter
 export default function AddInterpreterForm() {
@@ -60,27 +58,10 @@ export default function AddInterpreterForm() {
 
   // Mutation for creating a new interpreter
   const createMutation = useMutation({
-    mutationFn: async (payload) => {
-      // Send POST request to create interpreter
-      const response = await fetch(`${apiURL}/interpreters`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(text || "Failed to create interpreter");
-      }
-      return response.json();
-    },
+    mutationFn: (payload) =>
+      apiFetch("/interpreters", { method: "POST", token, body: payload }),
     onSuccess: () => {
-      // your list uses different keys in different places; keep both safe
       queryClient.invalidateQueries({ queryKey: ["interpreters"] });
-      queryClient.invalidateQueries({ queryKey: ["interpreterCache"] });
       navigate("/admin/interpreters");
     },
   });
