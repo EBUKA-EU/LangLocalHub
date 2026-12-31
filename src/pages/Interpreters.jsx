@@ -6,7 +6,7 @@ export default function Interpreters() {
     <div>
       {/* Page title */}
       <h1 className="text-2xl font-bold">Interpreters</h1>
-      <p>Welcome to the admin Interpreters.</p>
+      <p>Profiles, languages, credentials and performance in one place.</p>
       <Outlet />
     </div>
   );
