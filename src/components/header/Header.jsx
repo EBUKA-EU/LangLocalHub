@@ -1,9 +1,10 @@
 // Main header for the public-facing site
-import { navLinks } from "../../data/navLinks";
-import SigninOptions from "./SigninOptions";
 import { Link } from "react-router-dom";
+import { useAuthContext } from "../../context/AuthContext";
 
 export default function Header() {
+  const { isAuthenticated } = useAuthContext();
+
   return (
     // Sticky header with blur and border
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur supports-[backdrop-filter]:bg-slate-950/50">
@@ -17,43 +18,38 @@ export default function Header() {
             <div className="text-sm font-semibold tracking-wide text-white">
               LangLocalHub
             </div>
-            <div className="text-xs text-white/60 group-hover:text-white/70">
-              Language & Localization Marketplace
+            <div className="hidden text-xs text-white/60 group-hover:text-white/70 sm:block">
+              Interpreter management
             </div>
           </div>
         </Link>
 
-        {/* Navigation links (hidden on mobile) */}
-        <nav className="hidden items-center gap-6 md:flex">
-          {navLinks.map((l) => (
-            <Link
-              key={l.label}
-              to={l.href}
-              className="text-sm text-white/70 hover:text-white transition"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        {/* Right-side actions: Post a Job, Sign In, mobile menu */}
-        <div className="flex items-center gap-3">
-          {/* Post a Job button (hidden on mobile) */}
+        <nav className="flex items-center gap-4 text-sm sm:gap-6">
           <Link
-            to="/post-job"
-            className="hidden sm:inline-flex items-center rounded-xl bg-white/10 px-3 py-2 text-sm text-white/90 ring-1 ring-white/15 hover:bg-white/15 transition"
+            to="/admin/interpreters"
+            className="text-white/70 hover:text-white transition"
           >
-            Post a Job
+            Interpreters
           </Link>
 
-          {/* Sign in dropdown options */}
-          <SigninOptions />
-
-          {/* Mobile menu button (hamburger) */}
-          <button className="md:hidden inline-flex items-center justify-center rounded-xl bg-white/10 px-3 py-2 text-white/90 ring-1 ring-white/15 hover:bg-white/15 transition">
-            ☰
-          </button>
-        </div>
+          {!isAuthenticated && (
+            <>
+              <Link
+                to="/login"
+                className="text-white/70 hover:text-white transition"
+              >
+                Login
+              </Link>
+              {/* Hidden on phones, where the login page links to it */}
+              <Link
+                to="/register"
+                className="hidden rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-4 py-2 font-semibold text-slate-950 hover:opacity-95 transition sm:inline-flex"
+              >
+                Register
+              </Link>
+            </>
+          )}
+        </nav>
       </div>
     </header>
   );

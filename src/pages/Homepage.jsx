@@ -7,7 +7,7 @@ export default function Homepage() {
     // Main container with background and text color
     <main className="min-h-screen bg-slate-950 text-white">
       <div className="pt-16">
-        {/* Hero section with intro and stats */}
+        {/* Hero section with introduction and access levels */}
         <Hero />
         {/* Main content with feature cards */}
         <MainContent />

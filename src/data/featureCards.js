@@ -1,21 +1,18 @@
-// Array of feature card objects for homepage/main content
+// Feature cards shown on the homepage
 export const featureCards = [
   {
-    // Card for verified talent
-    title: "Verified Talent",
-    text: "Profiles, credentials, specialties, and availability in one place.",
-    icon: "✅",
+    title: "Interpreter Profiles",
+    text: "Languages, credentials, performance ratings and active status in one place.",
+    icon: "🌐",
   },
   {
-    // Card for client-friendly hiring process
-    title: "Client-Friendly Hiring",
-    text: "Post a job, invite specialists, compare proposals, and hire confidently.",
-    icon: "🤝",
+    title: "Call Records",
+    text: "Admins can log each call with its duration, rate, pay and client feedback.",
+    icon: "🎧",
   },
   {
-    // Card for admin oversight features
-    title: "Admin Oversight",
-    text: "Built-in moderation tools, dispute workflows, and performance analytics.",
-    icon: "📊",
+    title: "Private by Default",
+    text: "Emails, addresses and call records are visible to admins only.",
+    icon: "🔒",
   },
 ];
