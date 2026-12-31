@@ -12,7 +12,7 @@ export default function Login() {
     formState: { errors },
   } = useForm();
 
-  const { login, sessionExpired } = useAuthContext();
+  const { login, logoutNotice } = useAuthContext();
   const navigate = useNavigate();
 
   const loginMutation = useMutation({
@@ -34,9 +34,9 @@ export default function Login() {
           Log in to view interpreter profiles. Admins can also manage them.
         </p>
 
-        {sessionExpired && !loginMutation.isError && (
+        {logoutNotice && !loginMutation.isError && (
           <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
-            Your session has expired. Please log in again.
+            {logoutNotice}
           </div>
         )}
 

@@ -35,7 +35,7 @@ The people in these screenshots are made up.
 | Add, edit and delete interpreters | | | ✓ |
 | Change other users' roles | | | ✓ |
 
-- **Sessions:** a login survives a page refresh and ends when the tab closes. If it expires, the app returns to the login page and explains why.
+- **Sessions:** a login survives a page refresh and ends when the tab closes. It also ends after 15 minutes without activity or one hour in total, and the login page explains why.
 - **Forms:** adding and editing share one form, with a message next to each field that needs fixing.
 - **Slow starts:** the homepage, login and registration pages wake the API early, and a message explains any request that takes longer than three seconds.
 - **Small screens:** on phones and tablets, the sidebar becomes tabs and table rows become cards.
@@ -79,7 +79,7 @@ pnpm test
 pnpm lint
 ```
 
-The tests run the real pages, routes and session code against a fake backend, so they need no server. They cover what each role can see and open, login and expired sessions, saving interpreters, role changes and API errors.
+The tests run the real pages, routes and session code against a fake backend, so they need no server. They cover what each role can see and open, login, expired and inactive sessions, saving interpreters, role changes and API errors.
 
 GitHub Actions runs the lint check, tests and build on every push to `main` and on pull requests.
 
@@ -106,6 +106,7 @@ src/
 
 - The list has no search, filters or pages yet.
 - After a role change, the API applies the new role at once, but that person's menus and buttons update only when they log in again.
+- Being logged out, for example after 15 minutes without activity, discards an unsaved form.
 - The login token is kept in the browser's session storage, where a script injected into the page could read it. It expires after one hour.
 
 ## Background

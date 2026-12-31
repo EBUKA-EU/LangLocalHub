@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { setSessionExpiredHandler } from "../api/apiClient";
 import { AuthContext } from "./useAuthContext";
+import { useInactivityTimeout } from "./useInactivityTimeout";
 
 // sessionStorage survives a refresh and is cleared when the tab closes
 const STORAGE_KEY = "langlocalhub.session";
@@ -28,15 +29,16 @@ function saveSession(session) {
 export const AuthProvider = ({ children }) => {
   const navigate = useNavigate();
   const [session, setSession] = useState(loadSession);
-  const [sessionExpired, setSessionExpired] = useState(false);
+  // Why the user was logged out, shown on the login page
+  const [logoutNotice, setLogoutNotice] = useState(null);
   const [queryClient, setQueryClient] = useState(() => new QueryClient());
 
   const token = session?.token ?? null;
 
-  const changeSession = (newSession, { expired = false } = {}) => {
+  const changeSession = (newSession, notice = null) => {
     saveSession(newSession);
     setSession(newSession);
-    setSessionExpired(expired);
+    setLogoutNotice(notice);
     // Each session gets its own cache, so one user's data never reaches the next
     queryClient.clear();
     setQueryClient(new QueryClient());
@@ -44,18 +46,24 @@ export const AuthProvider = ({ children }) => {
 
   const login = ({ token, role, user }) => changeSession({ token, role, user });
 
-  const logout = (options) => {
-    changeSession(null, options);
+  const logout = (notice) => {
+    changeSession(null, notice);
     navigate("/login", { replace: true });
   };
 
   useEffect(() => {
     setSessionExpiredHandler((rejectedToken) => {
       // Ignore late replies that belong to an earlier session
-      if (rejectedToken === token) logout({ expired: true });
+      if (rejectedToken === token) {
+        logout("Your session has expired. Please log in again.");
+      }
     });
     return () => setSessionExpiredHandler(null);
   });
+
+  useInactivityTimeout(session, () =>
+    logout("You were logged out because you were inactive."),
+  );
 
   return (
     <AuthContext.Provider
@@ -65,7 +73,7 @@ export const AuthProvider = ({ children }) => {
         isAuthenticated: !!token,
         // Only decides what is shown; the backend checks the role on every request
         isAdmin: session?.role === "admin",
-        sessionExpired,
+        logoutNotice,
         login,
         logout,
       }}
