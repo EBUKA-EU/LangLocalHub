@@ -109,7 +109,7 @@ export default function Login() {
       apiFetch("/login", { method: "POST", body: payload }),
     onSuccess: (data) => {
       login(data);
-      navigate("/admin/home", { replace: true });
+      navigate("/admin/interpreters", { replace: true });
     },
   });
 
