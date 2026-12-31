@@ -5,8 +5,10 @@ import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 
 const AdminLayout = () => {
-  // State to control sidebar collapse/expand
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  // Start collapsed on phones, to leave room for the content
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(
+    () => window.matchMedia("(max-width: 639px)").matches,
+  );
 
   // Toggle sidebar collapse state
   const toggleSidebar = () => {
@@ -27,7 +29,7 @@ const AdminLayout = () => {
         />
 
         {/* Main Content */}
-        <div className="flex-grow p-4 overflow-y-auto bg-white">
+        <div className="min-w-0 flex-grow p-4 overflow-y-auto bg-white">
           <Outlet />
         </div>
       </div>

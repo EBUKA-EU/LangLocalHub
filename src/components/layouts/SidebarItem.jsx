@@ -1,31 +1,28 @@
-import { Link, useLocation } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-// Sidebar navigation item component
+// Sidebar navigation item, highlighted on its own page and the pages under it
 const SidebarItem = ({ href, label, isCollapsed, icon }) => {
-  const location = useLocation();
-  // Determine if this item is the active route
-  const isActive = location.pathname === href;
-
   return (
-    <li className="group">
-      <Link
+    <li>
+      <NavLink
         to={href}
-        className={`flex items-center py-2.5 px-4 hover:bg-white transition ${
-          isActive ? "bg-white border-y-2 border-black-500" : ""
-        }`}
+        aria-label={label}
+        title={isCollapsed ? label : undefined}
+        className={({ isActive }) =>
+          `flex items-center border-y-2 py-2.5 px-4 hover:bg-white transition ${
+            isActive ? "border-gray-300 bg-white" : "border-transparent"
+          }`
+        }
       >
-        {/* Icon for the sidebar item */}
         <FontAwesomeIcon icon={icon} />
         {/* Label, hidden if sidebar is collapsed */}
-        <span
-          className={`text-black text-base font-medium leading-tight ml-4 text-nowrap ${
-            isCollapsed ? "hidden" : "block"
-          }`}
-        >
-          {label}
-        </span>
-      </Link>
+        {!isCollapsed && (
+          <span className="ml-4 text-base font-medium leading-tight text-black text-nowrap">
+            {label}
+          </span>
+        )}
+      </NavLink>
     </li>
   );
 };

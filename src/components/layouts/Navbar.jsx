@@ -18,11 +18,13 @@ const Navbar = () => {
   return (
     <header className="w-full bg-white shadow p-4 sticky z-1">
       <nav className="flex justify-between items-center">
-        {/* Logo and system name */}
-        <div className="text-2xl font-bold flex gap-2 items-center">
-          <div className="w-10 h-10 bg-black/10 rounded-full" />
-          Dashboard
-        </div>
+        {/* Logo and site name */}
+        <Link to="/" className="flex items-center gap-2 text-xl font-bold">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-black/10">
+            🌍
+          </span>
+          LangLocalHub
+        </Link>
 
         {/* Authenticated: show name and dropdown */}
         {isAuthenticated ? (
@@ -30,6 +32,9 @@ const Navbar = () => {
             {/* User menu */}
             <div className="relative">
               <button
+                type="button"
+                aria-label={`Account menu for ${user?.name || "User"}`}
+                aria-expanded={isDropdownOpen}
                 className="flex items-center space-x-2"
                 onClick={toggleDropdown}
               >
@@ -58,19 +63,18 @@ const Navbar = () => {
             </div>
           </div>
         ) : (
-          // Not authenticated: show login and register buttons and a User placeholder
+          // Not authenticated: show login and register buttons
           <div className="flex items-center space-x-4">
-            <FontAwesomeIcon icon={faUser} className="text-gray-400 text-xl" />
-            <span className="font-medium text-gray-600">User</span>
             <Link
               to={"/login"}
               className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
             >
               Login
             </Link>
+            {/* Hidden on phones, where the login page links to it */}
             <Link
               to={"/register"}
-              className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
+              className="hidden sm:block px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors duration-300"
             >
               Register
             </Link>

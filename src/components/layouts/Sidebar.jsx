@@ -15,13 +15,16 @@ const Sidebar = ({ isCollapsed, toggleSidebar }) => {
 
   return (
     <aside
-      className={`$
-        isCollapsed ? 'w-14' : 'w-64'
-      } h-full bg-black/5 transition-all duration-300 ease-in-out relative`}
+      className={`${
+        isCollapsed ? "w-14" : "w-48"
+      } relative h-full shrink-0 bg-black/5 transition-all duration-300 ease-in-out`}
     >
       {/* Button to collapse/expand the sidebar */}
       <button
+        type="button"
         onClick={toggleSidebar}
+        aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+        aria-expanded={!isCollapsed}
         className="absolute -right-2.5 top-0 w-6 h-6 flex justify-center items-center hover:bg-gray-300 rounded-full transition cursor-pointer focus:outline-none bg-gray-200"
       >
         {isCollapsed ? (

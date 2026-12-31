@@ -10,8 +10,11 @@ import {
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 
+const cellClass = "px-2 py-2.5";
+const actionClass =
+  "cursor-pointer rounded px-2 py-1 text-white disabled:cursor-not-allowed disabled:bg-gray-400";
 
-// Helper to extract unique native and target languages from an array
+// Helper to list native and target languages from an array
 function getNativeTargets(languages) {
   if (!Array.isArray(languages)) return { natives: "-", targets: "-" };
 
@@ -59,36 +62,13 @@ export default function InterpreterTable() {
   if (error) return <p>An error occurred - {error.message}</p>;
 
   return (
-    <div
-      style={{
-        background: "#fff",
-        borderRadius: 8,
-        boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
-        padding: "2rem",
-        margin: "2rem auto",
-        maxWidth: 1100,
-      }}
-    >
+    <div className="mx-auto mt-6 max-w-5xl rounded-lg bg-white p-4 shadow-md sm:p-8">
       {isAdmin && (
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "flex-end",
-            marginBottom: "1rem",
-          }}
-        >
+        <div className="mb-4 flex justify-end">
           <button
-            style={{
-              padding: "0.4rem 1.2rem",
-              background: "#1976d2",
-              color: "#fff",
-              border: "none",
-              borderRadius: 4,
-              fontWeight: "bold",
-              fontSize: 15,
-              cursor: "pointer",
-            }}
+            type="button"
             onClick={() => navigate("/admin/interpreters/add")}
+            className="cursor-pointer rounded bg-blue-600 px-5 py-1.5 text-sm font-bold text-white hover:bg-blue-700"
           >
             + Add Interpreter
           </button>
@@ -96,178 +76,106 @@ export default function InterpreterTable() {
       )}
 
       {deleteMutation.isError && (
-        <div style={{ marginBottom: 12, color: "#b42318", fontWeight: 700 }}>
+        <div role="alert" className="mb-3 font-bold text-red-700">
           Delete failed: {deleteMutation.error.message}
         </div>
       )}
 
-      <table
-        style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0 }}
-      >
-        <thead>
-          <tr style={{ background: "#f5f7fa" }}>
-            <th style={{ textAlign: "left", padding: "12px 8px" }}>
-              First Name
-            </th>
-            <th style={{ textAlign: "left", padding: "12px 8px" }}>
-              Last Name
-            </th>
-            {isAdmin && (
-              <th style={{ textAlign: "left", padding: "12px 8px" }}>Email</th>
-            )}
-            <th style={{ textAlign: "left", padding: "12px 8px" }}>Native</th>
-            <th style={{ textAlign: "left", padding: "12px 8px" }}>Target</th>
-            <th style={{ textAlign: "center", padding: "12px 8px" }}>
-              Actions
-            </th>
-          </tr>
-        </thead>
+      {/* Scrolls sideways on narrow screens */}
+      <div className="overflow-x-auto">
+        <table className="w-full text-left">
+          <thead>
+            <tr className="bg-gray-100">
+              <th className="px-2 py-3">First Name</th>
+              <th className="px-2 py-3">Last Name</th>
+              {isAdmin && <th className="px-2 py-3">Email</th>}
+              <th className="px-2 py-3">Native</th>
+              <th className="px-2 py-3">Target</th>
+              <th className="px-2 py-3 text-center">Actions</th>
+            </tr>
+          </thead>
 
-        <tbody>
-          {interpreters.map((i, idx) => {
-            const { natives, targets } = getNativeTargets(i.languages);
-            const isDeleting =
-              deleteMutation.isPending && deleteMutation.variables === i._id;
+          <tbody>
+            {interpreters.map((i) => {
+              const { natives, targets } = getNativeTargets(i.languages);
+              const name = `${i.first_name} ${i.last_name}`;
+              const isDeleting =
+                deleteMutation.isPending && deleteMutation.variables === i._id;
 
-            return (
-              <tr
-                key={i._id}
-                style={{
-                  background: idx % 2 === 0 ? "#fafbfc" : "#fff",
-                  opacity: isDeleting ? 0.6 : 1,
-                }}
-              >
-                <td
-                  style={{
-                    padding: "10px 8px",
-                    borderBottom: "1px solid #eee",
-                  }}
+              return (
+                <tr
+                  key={i._id}
+                  className={`border-b border-gray-200 odd:bg-gray-50 ${
+                    isDeleting ? "opacity-60" : ""
+                  }`}
                 >
-                  {i.first_name || i.firstName}
-                </td>
-                <td
-                  style={{
-                    padding: "10px 8px",
-                    borderBottom: "1px solid #eee",
-                  }}
-                >
-                  {i.last_name || i.lastName}
-                </td>
-                {isAdmin && (
-                  <td
-                    style={{
-                      padding: "10px 8px",
-                      borderBottom: "1px solid #eee",
-                    }}
-                  >
-                    {i.email}
-                  </td>
-                )}
-                <td
-                  style={{
-                    padding: "10px 8px",
-                    borderBottom: "1px solid #eee",
-                  }}
-                >
-                  {natives}
-                </td>
-                <td
-                  style={{
-                    padding: "10px 8px",
-                    borderBottom: "1px solid #eee",
-                  }}
-                >
-                  {targets}
-                </td>
+                  <td className={cellClass}>{i.first_name}</td>
+                  <td className={cellClass}>{i.last_name}</td>
+                  {isAdmin && <td className={cellClass}>{i.email}</td>}
+                  <td className={cellClass}>{natives}</td>
+                  <td className={cellClass}>{targets}</td>
+                  <td className={cellClass}>
+                    <div className="flex justify-center gap-2">
+                      <button
+                        type="button"
+                        title="Details"
+                        aria-label={`Details of ${name}`}
+                        onClick={() => navigate(`/admin/interpreters/${i._id}`)}
+                        className={`${actionClass} bg-gray-500 hover:bg-gray-600`}
+                      >
+                        <FontAwesomeIcon icon={faCircleInfo} />
+                      </button>
 
-                <td
-                  style={{
-                    padding: "10px 8px",
-                    borderBottom: "1px solid #eee",
-                    textAlign: "center",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "center",
-                      gap: "8px",
-                    }}
-                  >
-                    <button
-                      style={{
-                        padding: "4px 8px",
-                        background: "#6c757d",
-                        color: "#fff",
-                        border: "none",
-                        borderRadius: 4,
-                        cursor: "pointer",
-                      }}
-                      title="Details"
-                      onClick={() => navigate(`/admin/interpreters/${i._id}`)}
-                    >
-                      <FontAwesomeIcon icon={faCircleInfo} />
-                    </button>
-
-                    {isAdmin && (
-                      <>
-                        <button
-                          style={{
-                            padding: "4px 8px",
-                            background: "#1976d2",
-                            color: "#fff",
-                            border: "none",
-                            borderRadius: 4,
-                            cursor: "pointer",
-                          }}
-                          title="Edit"
-                          onClick={() =>
-                            navigate(`/admin/interpreters/${i._id}/edit`)
-                          }
-                        >
-                          <FontAwesomeIcon icon={faPenToSquare} />
-                        </button>
-
-                        <button
-                          style={{
-                            padding: "4px 8px",
-                            background: isDeleting ? "#999" : "#d32f2f",
-                            color: "#fff",
-                            border: "none",
-                            borderRadius: 4,
-                            cursor: isDeleting ? "not-allowed" : "pointer",
-                          }}
-                          title="Delete"
-                          disabled={isDeleting}
-                          onClick={() => {
-                            if (
-                              window.confirm(
-                                "Are you sure you want to delete this interpreter?",
-                              )
-                            ) {
-                              deleteMutation.mutate(i._id);
+                      {isAdmin && (
+                        <>
+                          <button
+                            type="button"
+                            title="Edit"
+                            aria-label={`Edit ${name}`}
+                            onClick={() =>
+                              navigate(`/admin/interpreters/${i._id}/edit`)
                             }
-                          }}
-                        >
-                          <FontAwesomeIcon icon={faTrash} />
-                        </button>
-                      </>
-                    )}
-                  </div>
+                            className={`${actionClass} bg-blue-600 hover:bg-blue-700`}
+                          >
+                            <FontAwesomeIcon icon={faPenToSquare} />
+                          </button>
+
+                          <button
+                            type="button"
+                            title="Delete"
+                            aria-label={`Delete ${name}`}
+                            disabled={isDeleting}
+                            onClick={() => {
+                              if (
+                                window.confirm(
+                                  "Are you sure you want to delete this interpreter?",
+                                )
+                              ) {
+                                deleteMutation.mutate(i._id);
+                              }
+                            }}
+                            className={`${actionClass} bg-red-600 hover:bg-red-700`}
+                          >
+                            <FontAwesomeIcon icon={faTrash} />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+
+            {!interpreters.length && (
+              <tr>
+                <td colSpan={isAdmin ? 6 : 5} className="p-4 text-gray-600">
+                  No interpreters found.
                 </td>
               </tr>
-            );
-          })}
-
-          {!interpreters.length && (
-            <tr>
-              <td colSpan={isAdmin ? 6 : 5} style={{ padding: "16px", color: "#666" }}>
-                No interpreters found.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
