@@ -214,55 +214,48 @@ export default function EditInterpreter() {
         accuracy: Number(formValues.performance?.accuracy ?? 0),
       },
 
-      badges: (formValues.badges || []).length
-        ? formValues.badges
-            .map((badgeItem) => ({
-              badge_name: (badgeItem.badge_name || "").trim(),
-            }))
-            .filter((badgeItem) => badgeItem.badge_name)
-        : undefined,
+      // Always send both lists: an empty one tells the backend to remove every entry
+      badges: (formValues.badges || [])
+        .map((badgeItem) => ({
+          badge_name: (badgeItem.badge_name || "").trim(),
+        }))
+        .filter((badgeItem) => badgeItem.badge_name),
 
-      calls: (formValues.calls || []).length
-        ? formValues.calls
-            .map((callItem) => ({
-              ...(callItem.call_id
-                ? { call_id: String(callItem.call_id) }
-                : {}),
+      calls: (formValues.calls || [])
+        .map((callItem) => ({
+          ...(callItem.call_id
+            ? { call_id: String(callItem.call_id) }
+            : {}),
 
-              client_id: String(callItem.client_id || ""),
-              start_time: String(callItem.start_time || ""),
-              mins: Number(callItem.mins),
-              rate_per_min: Number(callItem.rate_per_min),
-              pay: Number(callItem.pay),
-              status: String(callItem.status || ""),
-              billable: String(callItem.billable || ""),
-              dropped: String(callItem.dropped || ""),
-              service_type: String(callItem.service_type || ""),
+          client_id: String(callItem.client_id || ""),
+          start_time: String(callItem.start_time || ""),
+          mins: Number(callItem.mins),
+          rate_per_min: Number(callItem.rate_per_min),
+          pay: Number(callItem.pay),
+          status: String(callItem.status || ""),
+          billable: String(callItem.billable || ""),
+          dropped: String(callItem.dropped || ""),
+          service_type: String(callItem.service_type || ""),
 
-              ...(callItem.interpreter_comments
-                ? {
-                    interpreter_comments: String(callItem.interpreter_comments),
-                  }
-                : {}),
-              ...(callItem.client_feedback
-                ? { client_feedback: String(callItem.client_feedback) }
-                : {}),
-              ...(callItem.call_rating_by_client !== "" &&
-              callItem.call_rating_by_client !== undefined
-                ? {
-                    call_rating_by_client: Number(
-                      callItem.call_rating_by_client,
-                    ),
-                  }
-                : {}),
-            }))
-            .filter((callItem) => callItem.client_id)
-        : undefined,
+          ...(callItem.interpreter_comments
+            ? {
+                interpreter_comments: String(callItem.interpreter_comments),
+              }
+            : {}),
+          ...(callItem.client_feedback
+            ? { client_feedback: String(callItem.client_feedback) }
+            : {}),
+          ...(callItem.call_rating_by_client !== "" &&
+          callItem.call_rating_by_client !== undefined
+            ? {
+                call_rating_by_client: Number(
+                  callItem.call_rating_by_client,
+                ),
+              }
+            : {}),
+        }))
+        .filter((callItem) => callItem.client_id),
     };
-
-    Object.keys(payload).forEach(
-      (key) => payload[key] === undefined && delete payload[key],
-    );
 
     patchMutation.mutate(payload);
   };
