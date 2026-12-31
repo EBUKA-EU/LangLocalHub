@@ -203,6 +203,10 @@ export default function InterpreterForm({
             onAdd={() => languages.append(emptyLanguage)}
             addLabel="Add language"
           >
+            <p className={helpClass}>
+              At least one language pair is required. To replace the only one, edit
+              it or add another first.
+            </p>
             <div className="mt-3 space-y-3">
               {languages.fields.map((language, index) => (
                 <div key={language.id} className={cardClass}>
