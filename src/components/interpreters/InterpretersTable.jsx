@@ -1,10 +1,11 @@
 // Table of interpreters with actions and language summary
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthContext } from "../../context/useAuthContext";
 import { apiFetch } from "../../api/apiClient";
 import { cardTable } from "../layouts/cardTable";
+import { usePageTitle } from "../../pages/usePageTitle";
 import {
   faCircleInfo,
   faPenToSquare,
@@ -18,8 +19,8 @@ const actionClass =
 function getNativeTargets(languages) {
   if (!Array.isArray(languages)) return { natives: "-", targets: "-" };
 
-  const natives = (languages.map((language) => language?.native));
-  const targets = (languages.map((language) => language?.target));
+  const natives = languages.map((language) => language?.native);
+  const targets = languages.map((language) => language?.target);
 
   return {
     natives: natives.length ? natives.join(", ") : "-",
@@ -27,10 +28,33 @@ function getNativeTargets(languages) {
   };
 }
 
+// Ignores capitals and accents, so "jose" finds "José"
+const simplify = (text) =>
+  text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
+
+// True if every searched word is in the person's name, email or languages
+function matchesSearch(interpreter, search) {
+  const { first_name, last_name, email, languages } = interpreter;
+  const { natives, targets } = getNativeTargets(languages);
+  const text = simplify(
+    [first_name, last_name, email, natives, targets].join(" "),
+  );
+  return simplify(search)
+    .split(/\s+/)
+    .every((word) => text.includes(word));
+}
+
 export default function InterpreterTable() {
+  usePageTitle("Interpreters");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { token, isAdmin } = useAuthContext();
+  // Kept in the address, so the Back button returns to the same results
+  const [searchParams, setSearchParams] = useSearchParams();
+  const search = searchParams.get("search") ?? "";
 
   // Fetch interpreters from the API
   const {
@@ -52,6 +76,7 @@ export default function InterpreterTable() {
       queryClient.setQueryData(["interpreters"], (old = []) =>
         Array.isArray(old) ? old.filter((x) => x._id !== id) : old,
       );
+      queryClient.removeQueries({ queryKey: ["interpreter", id] });
     },
   });
 
@@ -59,10 +84,26 @@ export default function InterpreterTable() {
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>An error occurred - {error.message}</p>;
 
+  const shownInterpreters = interpreters.filter((i) =>
+    matchesSearch(i, search),
+  );
+
   return (
     <div className={cardTable.wrapper}>
-      {isAdmin && (
-        <div className="mb-4 flex justify-end">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <input
+          type="search"
+          aria-label="Search interpreters"
+          placeholder="Search by name or language"
+          value={search}
+          onChange={({ target }) =>
+            setSearchParams(target.value ? { search: target.value } : {}, {
+              replace: true,
+            })
+          }
+          className="min-h-11 w-full rounded border border-gray-400 px-3 py-1.5 sm:max-w-xs xl:min-h-0"
+        />
+        {isAdmin && (
           <button
             type="button"
             onClick={() => navigate("/admin/interpreters/add")}
@@ -70,8 +111,13 @@ export default function InterpreterTable() {
           >
             + Add Interpreter
           </button>
-        </div>
-      )}
+        )}
+      </div>
+
+      {/* Tells screen readers how many people a search found */}
+      <p role="status" className="sr-only">
+        {search && `${shownInterpreters.length} found`}
+      </p>
 
       {deleteMutation.isError && (
         <div role="alert" className="mb-3 font-bold text-red-700">
@@ -92,7 +138,7 @@ export default function InterpreterTable() {
         </thead>
 
         <tbody className={cardTable.body}>
-          {interpreters.map((i) => {
+          {shownInterpreters.map((i) => {
             const { natives, targets } = getNativeTargets(i.languages);
             const name = `${i.first_name} ${i.last_name}`;
             const isDeleting =
@@ -101,9 +147,7 @@ export default function InterpreterTable() {
             return (
               <tr
                 key={i._id}
-                className={`${cardTable.row} ${
-                  isDeleting ? "opacity-60" : ""
-                }`}
+                className={`${cardTable.row} ${isDeleting ? "opacity-60" : ""}`}
               >
                 <td className={cardTable.cell}>
                   <span className={cardTable.label}>First name: </span>
@@ -183,10 +227,12 @@ export default function InterpreterTable() {
             );
           })}
 
-          {!interpreters.length && (
+          {!shownInterpreters.length && (
             <tr>
               <td colSpan={isAdmin ? 6 : 5} className="p-4 text-gray-600">
-                No interpreters found.
+                {search
+                  ? `No interpreters match “${search}”.`
+                  : "No interpreters found."}
               </td>
             </tr>
           )}

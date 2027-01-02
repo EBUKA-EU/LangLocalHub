@@ -4,8 +4,10 @@ import { apiFetch } from "../api/apiClient";
 import TextField from "../components/forms/TextField";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate, Link } from "react-router-dom";
+import { usePageTitle } from "./usePageTitle";
 
 export default function Login() {
+  usePageTitle("Login");
   const {
     register,
     handleSubmit,

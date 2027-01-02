@@ -35,7 +35,10 @@ describe("inactivity", () => {
   it.each([
     ["clicking", () => fireEvent.pointerDown(document.body)],
     ["typing", () => fireEvent.keyDown(document.body, { key: "a" })],
-    ["scrolling the page area", () => fireEvent.scroll(screen.getByRole("table"))],
+    [
+      "scrolling the page area",
+      () => fireEvent.scroll(screen.getByRole("table")),
+    ],
   ])("starts the 15 minutes again after %s", async (_what, doActivity) => {
     await openList();
     await pass(10);
@@ -49,7 +52,10 @@ describe("inactivity", () => {
 
   // Moving the clock without running timers is what a sleeping computer does
   it.each([
-    ["the page is shown again", () => fireEvent(document, new Event("visibilitychange"))],
+    [
+      "the page is shown again",
+      () => fireEvent(document, new Event("visibilitychange")),
+    ],
     ["the first click", () => fireEvent.pointerDown(document.body)],
   ])("logs out after a long sleep on %s", async (_when, wakeUp) => {
     await openList();

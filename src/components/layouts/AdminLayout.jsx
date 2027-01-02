@@ -1,5 +1,5 @@
 // Layout for all admin dashboard pages
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
@@ -27,7 +27,9 @@ const AdminLayout = () => {
 
         {/* Main Content */}
         <div className="min-h-0 min-w-0 flex-grow p-4 overflow-y-auto bg-white">
-          <Outlet />
+          <Suspense fallback={<p>Loading...</p>}>
+            <Outlet />
+          </Suspense>
         </div>
       </div>
     </div>

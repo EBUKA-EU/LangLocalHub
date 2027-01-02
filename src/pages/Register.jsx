@@ -3,8 +3,10 @@ import { useMutation } from "@tanstack/react-query";
 import { apiFetch } from "../api/apiClient";
 import TextField from "../components/forms/TextField";
 import { useNavigate, Link } from "react-router-dom";
+import { usePageTitle } from "./usePageTitle";
 
 export default function Register() {
+  usePageTitle("Register");
   const {
     register,
     handleSubmit,

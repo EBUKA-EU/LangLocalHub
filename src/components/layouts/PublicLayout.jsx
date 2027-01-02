@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import { wakeServer } from "../../api/apiClient";
 import Header from "../header/Header";
@@ -14,7 +14,9 @@ export default function PublicLayout() {
       <Header />
       <div className="pt-16">
         {/* Render the current route's component */}
-        <Outlet />
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Outlet />
+        </Suspense>
         <Footer />
       </div>
     </div>

@@ -7,6 +7,14 @@ import { AuthProvider } from "../context/AuthContext";
 import WakingNotice from "../components/layouts/WakingNotice";
 import AppRoutes from "../routes/AppRoutes";
 
+// Load the on-demand pages now, so tests do not wait for them
+import "../pages/Login";
+import "../pages/Register";
+import "../pages/Users";
+import "../components/interpreters/AddInterpreterForm";
+import "../components/interpreters/EditInterpreter";
+import "../components/interpreters/InterpreterDetails";
+
 export const publicRecord = {
   _id: "a1",
   first_name: "Ana",

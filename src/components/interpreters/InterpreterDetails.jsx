@@ -1,8 +1,8 @@
-
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useAuthContext } from "../../context/useAuthContext";
 import { apiFetch } from "../../api/apiClient";
+import { usePageTitle } from "../../pages/usePageTitle";
 
 // Helper to format date/time values for display
 function formatDateTime(value) {
@@ -17,6 +17,7 @@ function formatDateTime(value) {
 }
 
 export default function InterpreterDetails() {
+  usePageTitle("Interpreter details");
   const navigate = useNavigate();
   const { interpreterId } = useParams();
   const { token, isAdmin } = useAuthContext();
@@ -27,7 +28,8 @@ export default function InterpreterDetails() {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["interpreterDetails", interpreterId],
+    // The edit page uses the same key, so a saved change shows here too
+    queryKey: ["interpreter", interpreterId],
     queryFn: () => apiFetch(`/interpreters/${interpreterId}`, { token }),
     enabled: !!interpreterId && !!token,
   });
@@ -101,7 +103,6 @@ export default function InterpreterDetails() {
     ? interpreterRecord.calls.length
     : 0;
 
-  
   return (
     <div className="mx-auto mt-4 max-w-5xl lg:mt-0 lg:p-6">
       <div className="rounded-2xl bg-white p-4 sm:p-8 shadow-sm ring-1 ring-gray-200">
@@ -145,9 +146,7 @@ export default function InterpreterDetails() {
               <div className="text-lg font-bold text-gray-900">
                 {firstName} {lastName}
               </div>
-              {isAdmin && (
-                <div className="text-sm text-gray-600">{email}</div>
-              )}
+              {isAdmin && <div className="text-sm text-gray-600">{email}</div>}
             </div>
             <div className="flex flex-wrap gap-2">
               {isAdmin && (

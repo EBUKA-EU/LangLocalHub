@@ -1,15 +1,13 @@
 import { screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import {
-  fakeBackend,
-  fullRecord,
-  openApp,
-  reply,
-} from "../../test/testApp";
+import { fakeBackend, fullRecord, openApp, reply } from "../../test/testApp";
 
 const button = (name) => screen.getAllByRole("button", { name })[0];
 
-async function openEdit(record = fullRecord, saveReply = () => reply(200, record)) {
+async function openEdit(
+  record = fullRecord,
+  saveReply = () => reply(200, record),
+) {
   const requests = fakeBackend({
     "GET /interpreters": () => reply(200, [record]),
     "GET /interpreters/a1": () => reply(200, record),
@@ -82,7 +80,9 @@ describe("editing an interpreter", () => {
 
     expect(await screen.findByText("First Name is required")).toBeTruthy();
     expect(screen.getByText("Invalid email")).toBeTruthy();
-    expect(screen.getByText("Professionalism cannot be more than 100")).toBeTruthy();
+    expect(
+      screen.getByText("Professionalism cannot be more than 100"),
+    ).toBeTruthy();
     expect(screen.getByText("Minutes cannot be less than 0")).toBeTruthy();
     expect(screen.getByText("Client rating must be from 1 to 5")).toBeTruthy();
     expect(requests.some((r) => r.route.startsWith("PATCH"))).toBe(false);
@@ -108,6 +108,7 @@ describe("adding an interpreter", () => {
       "POST /interpreters": () => reply(201, { _id: "a2" }),
     });
     const { user } = openApp("/admin/interpreters/add", { role: "admin" });
+    await screen.findByLabelText("First Name");
     const values = {
       "First Name": "Zoë",
       "Last Name": "O'Brien",
@@ -129,22 +130,24 @@ describe("adding an interpreter", () => {
     await user.click(button("Create"));
 
     expect(await screen.findByText("No interpreters found.")).toBeTruthy();
-    expect(requests.find((r) => r.route === "POST /interpreters").body).toEqual({
-      first_name: "Zoë",
-      last_name: "O'Brien",
-      email: "zoe@example.com",
-      type: "legal",
-      is_active: true,
-      address: {
-        country: "Canada",
-        city: "Halifax",
-        province: "NS",
-        postal_code: "B3H",
+    expect(requests.find((r) => r.route === "POST /interpreters").body).toEqual(
+      {
+        first_name: "Zoë",
+        last_name: "O'Brien",
+        email: "zoe@example.com",
+        type: "legal",
+        is_active: true,
+        address: {
+          country: "Canada",
+          city: "Halifax",
+          province: "NS",
+          postal_code: "B3H",
+        },
+        languages: [{ native: "French", target: "English" }],
+        performance: { professionalism: 0, accuracy: 88 },
+        badges: [],
+        calls: [],
       },
-      languages: [{ native: "French", target: "English" }],
-      performance: { professionalism: 0, accuracy: 88 },
-      badges: [],
-      calls: [],
-    });
+    );
   });
 });

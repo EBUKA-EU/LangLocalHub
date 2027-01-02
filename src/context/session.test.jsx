@@ -83,12 +83,39 @@ describe("session", () => {
     expect(requests.at(-1).token).toBeUndefined();
   });
 
+  it.each([
+    ["accepts it", () => new Response(null, { status: 204 })],
+    ["refuses it", expired],
+    ["cannot be reached", () => Promise.reject(new TypeError("offline"))],
+  ])(
+    "ends the token on the server, and logs out even if the server %s",
+    async (_what, answer) => {
+      const requests = fakeBackend({
+        "GET /interpreters": () => reply(200, [fullRecord]),
+        "POST /logout": answer,
+      });
+      const { user } = openApp("/admin/interpreters", { role: "admin" });
+      await screen.findByText("Ana");
+
+      await logout(user);
+
+      expect(
+        await screen.findByRole("heading", { name: "Login" }),
+      ).toBeTruthy();
+      const sent = requests.filter(({ route }) => route === "POST /logout");
+      expect(sent).toMatchObject([{ token: "admin-token" }]);
+      expect(screen.queryByText(/session has expired/)).toBeNull();
+    },
+  );
+
   it("asks for a new login when the session has expired", async () => {
-    fakeBackend({ "GET /interpreters": expired });
+    const requests = fakeBackend({ "GET /interpreters": expired });
     openApp("/admin/interpreters", { role: "admin" });
 
     expect(await screen.findByText(/session has expired/)).toBeTruthy();
     expect(sessionStorage.length).toBe(0);
+    // The server already refuses this token, so there is nothing to end
+    expect(requests.map(({ route }) => route)).not.toContain("POST /logout");
   });
 
   it("leaves no data behind when the session expires during a save", async () => {
@@ -99,10 +126,14 @@ describe("session", () => {
     };
     fakeBackend(routes);
     const { user } = openApp("/admin/interpreters", { role: "admin" });
-    await user.click(await screen.findByRole("button", { name: "Edit Ana Diaz" }));
+    await user.click(
+      await screen.findByRole("button", { name: "Edit Ana Diaz" }),
+    );
     await screen.findByLabelText("First Name");
 
-    await user.click(screen.getAllByRole("button", { name: "Save changes" })[0]);
+    await user.click(
+      screen.getAllByRole("button", { name: "Save changes" })[0],
+    );
     await screen.findByText(/session has expired/);
     routes["GET /interpreters"] = neverReplies;
     await user.click(screen.getByRole("link", { name: "Interpreters" }));

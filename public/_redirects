@@ -1,1 +1,7 @@
-/* /index.html 200
+# Addresses that React Router handles
+/login     /index.html  200
+/register  /index.html  200
+/admin/*   /index.html  200
+
+# Anything else shows the app's "Page not found" page with a real 404 status
+/*         /index.html  404

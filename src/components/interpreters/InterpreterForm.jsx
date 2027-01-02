@@ -148,8 +148,14 @@ export default function InterpreterForm({
         >
           {/* Basic details */}
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <TextField {...textField("first_name", "First Name")} placeholder="John" />
-            <TextField {...textField("last_name", "Last Name")} placeholder="Doe" />
+            <TextField
+              {...textField("first_name", "First Name")}
+              placeholder="John"
+            />
+            <TextField
+              {...textField("last_name", "Last Name")}
+              placeholder="Doe"
+            />
             <TextField
               {...field("email", "Email", emailRules)}
               type="email"
@@ -185,8 +191,14 @@ export default function InterpreterForm({
 
           <Section title="Address">
             <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <TextField {...textField("address.country", "Country")} placeholder="Canada" />
-              <TextField {...textField("address.city", "City")} placeholder="Halifax" />
+              <TextField
+                {...textField("address.country", "Country")}
+                placeholder="Canada"
+              />
+              <TextField
+                {...textField("address.city", "City")}
+                placeholder="Halifax"
+              />
               <TextField
                 {...textField("address.province", "Province/State")}
                 placeholder="Nova Scotia"
@@ -204,8 +216,8 @@ export default function InterpreterForm({
             addLabel="Add language"
           >
             <p className={helpClass}>
-              At least one language pair is required. To replace the only one, edit
-              it or add another first.
+              At least one language pair is required. To replace the only one,
+              edit it or add another first.
             </p>
             <div className="mt-3 space-y-3">
               {languages.fields.map((language, index) => (
@@ -340,7 +352,11 @@ export default function InterpreterForm({
                         placeholder="completed / cancelled / no-show"
                       />
                       <TextField
-                        {...field(name("mins"), "Minutes", requiredNumber("Minutes"))}
+                        {...field(
+                          name("mins"),
+                          "Minutes",
+                          requiredNumber("Minutes"),
+                        )}
                         type="number"
                       />
                       <TextField
@@ -380,7 +396,10 @@ export default function InterpreterForm({
                         as="textarea"
                         rows={2}
                         className="sm:col-span-2"
-                        {...field(name("client_feedback"), "Client Feedback (optional)")}
+                        {...field(
+                          name("client_feedback"),
+                          "Client Feedback (optional)",
+                        )}
                       />
                     </div>
                   </div>

@@ -54,7 +54,9 @@ export default function Hero() {
 
           {/* What each kind of visitor can do */}
           <div className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl shadow-black/40">
-            <h2 className="text-sm font-semibold text-white">Who can do what</h2>
+            <h2 className="text-sm font-semibold text-white">
+              Who can do what
+            </h2>
             <dl className="mt-5 grid gap-3">
               {accessLevels.map((level) => (
                 <div

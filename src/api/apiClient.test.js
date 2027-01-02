@@ -25,7 +25,11 @@ describe("apiFetch", () => {
   });
 
   it.each([
-    ["a single message", reply(409, { message: "Email in use" }), "Email in use"],
+    [
+      "a single message",
+      reply(409, { message: "Email in use" }),
+      "Email in use",
+    ],
     [
       "a list of validation messages",
       reply(400, { message: ["Too short", "Not an email"] }),
@@ -43,7 +47,9 @@ describe("apiFetch", () => {
   });
 
   it("explains when the server can't be reached", async () => {
-    vi.stubGlobal("fetch", () => Promise.reject(new TypeError("Failed to fetch")));
+    vi.stubGlobal("fetch", () =>
+      Promise.reject(new TypeError("Failed to fetch")),
+    );
 
     await expect(apiFetch("/interpreters")).rejects.toThrow(
       "Could not reach the server. Please try again.",

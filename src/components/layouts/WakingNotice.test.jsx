@@ -36,7 +36,10 @@ describe("waking notice", () => {
 
   it("goes away when the request fails", async () => {
     let fail;
-    vi.stubGlobal("fetch", () => new Promise((_done, reject) => (fail = reject)));
+    vi.stubGlobal(
+      "fetch",
+      () => new Promise((_done, reject) => (fail = reject)),
+    );
     openApp("/admin/interpreters");
 
     await wait(3100);
@@ -62,7 +65,9 @@ describe("waking the server early", () => {
   );
 
   it("does not break the page when the server can't be reached", async () => {
-    vi.stubGlobal("fetch", () => Promise.reject(new TypeError("Failed to fetch")));
+    vi.stubGlobal("fetch", () =>
+      Promise.reject(new TypeError("Failed to fetch")),
+    );
     openApp("/login");
 
     await wait(100);

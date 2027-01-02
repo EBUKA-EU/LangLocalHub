@@ -35,7 +35,10 @@ beforeEach(() => {
     "GET /users": () => reply(200, [me, ben]),
     "PATCH /users/u2/role": (request) => changeReply(request),
   });
-  vi.stubGlobal("confirm", vi.fn(() => true));
+  vi.stubGlobal(
+    "confirm",
+    vi.fn(() => true),
+  );
 });
 
 describe("users page", () => {
@@ -47,15 +50,15 @@ describe("users page", () => {
     expect(screen.getByLabelText("Role of Ben Lee").value).toBe("user");
   });
 
-  it.each([["visitors", undefined], ["ordinary users", "user"]])(
-    "is not linked for %s",
-    async (_who, role) => {
-      openApp("/admin/interpreters", { role });
+  it.each([
+    ["visitors", undefined],
+    ["ordinary users", "user"],
+  ])("is not linked for %s", async (_who, role) => {
+    openApp("/admin/interpreters", { role });
 
-      expect(await screen.findByRole("table")).toBeTruthy();
-      expect(screen.queryByRole("link", { name: "Users" })).toBeNull();
-    },
-  );
+    expect(await screen.findByRole("table")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Users" })).toBeNull();
+  });
 
   it("saves a new role after confirming", async () => {
     const { user, role } = await openUsers();

@@ -31,7 +31,10 @@ describe("interpreter list", () => {
     expect(button("Delete Ana Diaz")).toBeTruthy();
   });
 
-  it.each([["visitors", undefined], ["ordinary users", "user"]])(
+  it.each([
+    ["visitors", undefined],
+    ["ordinary users", "user"],
+  ])(
     "shows %s the list without admin actions or emails",
     async (_who, role) => {
       openApp("/admin/interpreters", { role });
@@ -82,13 +85,10 @@ describe("addresses opened directly", () => {
     "/admin/interpreters/add",
     "/admin/interpreters/a1/edit",
     "/admin/users",
-  ])(
-    "sends ordinary users from %s to the list",
-    async (path) => {
-      openApp(path, { role: "user" });
+  ])("sends ordinary users from %s to the list", async (path) => {
+    openApp(path, { role: "user" });
 
-      expect(await screen.findByText("Ana")).toBeTruthy();
-      expect(screen.queryByLabelText("First Name")).toBeNull();
-    },
-  );
+    expect(await screen.findByText("Ana")).toBeTruthy();
+    expect(screen.queryByLabelText("First Name")).toBeNull();
+  });
 });

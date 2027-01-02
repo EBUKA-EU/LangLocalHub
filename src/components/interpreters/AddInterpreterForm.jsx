@@ -5,8 +5,10 @@ import { useAuthContext } from "../../context/useAuthContext";
 import { apiFetch } from "../../api/apiClient";
 import InterpreterForm from "./InterpreterForm";
 import { toFormValues } from "./interpreterFormData";
+import { usePageTitle } from "../../pages/usePageTitle";
 
 export default function AddInterpreterForm() {
+  usePageTitle("Add interpreter");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { token } = useAuthContext();

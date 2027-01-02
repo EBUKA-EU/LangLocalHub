@@ -5,8 +5,10 @@ import { useAuthContext } from "../../context/useAuthContext";
 import { apiFetch } from "../../api/apiClient";
 import InterpreterForm from "./InterpreterForm";
 import { toFormValues } from "./interpreterFormData";
+import { usePageTitle } from "../../pages/usePageTitle";
 
 export default function EditInterpreter() {
+  usePageTitle("Edit interpreter");
   const navigate = useNavigate();
   const { id: interpreterId } = useParams();
   const queryClient = useQueryClient();
@@ -90,7 +92,8 @@ export default function EditInterpreter() {
 
   if (error) return <p className="p-4">An error occurred - {error.message}</p>;
   // The form reads its values once, so wait for the latest record, not a cached copy
-  if (!isFetchedAfterMount) return <p className="p-4">Loading interpreter...</p>;
+  if (!isFetchedAfterMount)
+    return <p className="p-4">Loading interpreter...</p>;
 
   return (
     <InterpreterForm

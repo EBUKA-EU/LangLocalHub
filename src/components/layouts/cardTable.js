@@ -1,6 +1,7 @@
 // Classes for tables that show each row as a card on phones, tablets and small laptops
 export const cardTable = {
-  wrapper: "mx-auto mt-6 max-w-5xl xl:rounded-lg xl:bg-white xl:p-8 xl:shadow-md",
+  wrapper:
+    "mx-auto mt-6 max-w-5xl xl:rounded-lg xl:bg-white xl:p-8 xl:shadow-md",
   table: "block w-full text-left xl:table",
   head: "hidden xl:table-header-group",
   body: "grid gap-3 sm:grid-cols-2 xl:table-row-group",

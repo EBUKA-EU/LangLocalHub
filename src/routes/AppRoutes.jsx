@@ -1,20 +1,28 @@
+import { lazy } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import PublicLayout from "../components/layouts/PublicLayout";
 import AdminLayout from "../components/layouts/AdminLayout";
 
 import Homepage from "../pages/Homepage";
-import Login from "../pages/Login";
-import Register from "../pages/Register";
-
-import Users from "../pages/Users";
+import NotFound from "../pages/NotFound";
 import Interpreters from "../pages/Interpreters";
 import InterpreterTable from "../components/interpreters/InterpretersTable";
-import AddInterpreterForm from "../components/interpreters/AddInterpreterForm";
-import InterpreterDetails from "../components/interpreters/InterpreterDetails";
-import EditInterpreter from "../components/interpreters/EditInterpreter";
-
 import ProtectedRoute from "./ProtectedRoute";
+
+// Downloaded when they are first opened, so the homepage and the list load less code
+const Login = lazy(() => import("../pages/Login"));
+const Register = lazy(() => import("../pages/Register"));
+const Users = lazy(() => import("../pages/Users"));
+const AddInterpreterForm = lazy(
+  () => import("../components/interpreters/AddInterpreterForm"),
+);
+const InterpreterDetails = lazy(
+  () => import("../components/interpreters/InterpreterDetails"),
+);
+const EditInterpreter = lazy(
+  () => import("../components/interpreters/EditInterpreter"),
+);
 
 export default function AppRoutes() {
   return (
@@ -24,6 +32,7 @@ export default function AppRoutes() {
         <Route path="/" element={<Homepage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
 
       {/* ADMIN  */}
@@ -70,9 +79,6 @@ export default function AppRoutes() {
           }
         />
       </Route>
-
-      {/* FALLBACK */}
-      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

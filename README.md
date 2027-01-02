@@ -35,7 +35,8 @@ The people in these screenshots are made up.
 | Add, edit and delete interpreters | | | ✓ |
 | Change other users' roles | | | ✓ |
 
-- **Sessions:** a login survives a page refresh and ends when the tab closes. It also ends after 15 minutes without activity or one hour in total, and the login page explains why.
+- **Search:** the list can be searched by name, language and, for admins, email. Capitals and accents don't matter.
+- **Sessions:** a login survives a page refresh and ends when the tab closes. It also ends after 15 minutes without activity or one hour in total, and the login page explains why. Logging out also ends the token on the server.
 - **Forms:** adding and editing share one form, with a message next to each field that needs fixing.
 - **Slow starts:** the homepage, login and registration pages wake the API early, and a message explains any request that takes longer than three seconds.
 - **Small screens:** on phones and tablets, the sidebar becomes tabs and table rows become cards.
@@ -77,11 +78,12 @@ New accounts are ordinary users. The backend's README explains how to create the
 ```bash
 pnpm test
 pnpm lint
+pnpm format:check   # "pnpm format" fixes the files
 ```
 
-The tests run the real pages, routes and session code against a fake backend, so they need no server. They cover what each role can see and open, login, expired and inactive sessions, saving interpreters, role changes and API errors.
+The tests run the real pages, routes and session code against a fake backend, so they need no server. They cover what each role can see and open, login, logout, expired and inactive sessions, search, saving interpreters, role changes and API errors.
 
-GitHub Actions runs the lint check, tests and build on every push to `main` and on pull requests.
+GitHub Actions runs the lint and formatting checks, tests and build on every push to `main` and on pull requests.
 
 ## Project structure
 
@@ -100,14 +102,17 @@ src/
 
 - **The backend enforces the rules.** The interface hides what a role cannot use, but the API checks the role on every request and never sends private fields to non-admins.
 - **All requests go through one function**, so the token, error messages and expired logins are handled in one place.
+- **Scripts from other websites cannot run.** A content security policy in `public/_headers` allows only the site's own scripts and its API. If you deploy with another backend, add its address there.
+- **Pages load when they are needed**, so the homepage doesn't download the forms.
+- **Unknown addresses return a real 404** and a "Page not found" page. Netlify needs each new top-level address added to `public/_redirects`.
 - **Each login gets its own data cache**, so private data loaded by an admin cannot appear for the next person using the same tab.
 
 ## Known limitations
 
-- The list has no search, filters or pages yet.
+- The whole list loads at once. The API can send it in pages, but the search would then have to move to the API too.
 - After a role change, the API applies the new role at once, but that person's menus and buttons update only when they log in again.
 - Being logged out, for example after 15 minutes without activity, discards an unsaved form.
-- The login token is kept in the browser's session storage, where a script injected into the page could read it. It expires after one hour.
+- The login token is kept in the browser's session storage, where a script injected into the page could read it. The content security policy makes that much harder, and the token ends at logout or after one hour.
 
 ## Background
 

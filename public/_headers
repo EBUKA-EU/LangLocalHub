@@ -1,0 +1,7 @@
+# The login token is in session storage, so scripts from other places must not run.
+# connect-src lists the backend: change it together with VITE_API_URL.
+# Inline styles are allowed because Font Awesome adds its own.
+/*
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://nestjs-backend-api-wotz.onrender.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

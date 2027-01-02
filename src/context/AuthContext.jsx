@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { setSessionExpiredHandler } from "../api/apiClient";
+import { endServerSession, setSessionExpiredHandler } from "../api/apiClient";
 import { AuthContext } from "./useAuthContext";
 import { useInactivityTimeout } from "./useInactivityTimeout";
 
@@ -46,16 +46,22 @@ export const AuthProvider = ({ children }) => {
 
   const login = ({ token, role, user }) => changeSession({ token, role, user });
 
-  const logout = (notice) => {
+  const leaveSession = (notice) => {
     changeSession(null, notice);
     navigate("/login", { replace: true });
+  };
+
+  const logout = (notice) => {
+    if (token) endServerSession(token);
+    leaveSession(notice);
   };
 
   useEffect(() => {
     setSessionExpiredHandler((rejectedToken) => {
       // Ignore late replies that belong to an earlier session
       if (rejectedToken === token) {
-        logout("Your session has expired. Please log in again.");
+        // The backend already refuses this token, so it needs no logout request
+        leaveSession("Your session has expired. Please log in again.");
       }
     });
     return () => setSessionExpiredHandler(null);
